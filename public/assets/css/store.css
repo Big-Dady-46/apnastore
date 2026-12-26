@@ -625,45 +625,65 @@ button, input, select, textarea { font-family: var(--fontBody); }
   .rbz-trust-item { border-right: none; padding: 6px 0; }
 }
 
-/* ---------- Clean Editorial Section Headings (No Underline Bar) ---------- */
-.rbz-section { padding: 56px 0; }
+/* ---------- Unique Editorial Eyebrow + Dot Headings ---------- */
+.rbz-section { padding: 54px 0; }
 .rbz-section-head {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
   justify-content: center;
-  gap: 16px;
-  margin-bottom: 38px;
+  gap: 14px;
+  margin-bottom: 36px;
 }
 .rbz-section-head > div:first-child {
   display: flex;
   flex-direction: column;
   align-items: center;
 }
+.af-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--brand);
+  background: var(--surfaceMint);
+  border: 1px solid #C6F0DA;
+  padding: 5px 13px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+.af-eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
 .rbz-section-head h2 {
   margin: 0;
-  font-size: clamp(30px, 3.2vw, 42px);
+  font-size: clamp(30px, 3.1vw, 42px);
   font-weight: 600;
   color: var(--ink);
   letter-spacing: -0.03em;
-  line-height: 1.15;
-  padding-bottom: 0;
-  background: linear-gradient(120deg, #06281E 0%, #0B6E4F 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  line-height: 1.12;
+  background: none;
+  -webkit-text-fill-color: initial;
 }
-.rbz-section-head h2::after {
-  content: none;
+.rbz-section-head h2 .af-dot {
+  color: var(--accent);
 }
+.rbz-section-head h2::after { content: none; }
 .rbz-section-head p {
-  margin: 12px 0 0;
-  font-size: clamp(15px, 1.25vw, 17px);
+  margin: 10px 0 0;
+  font-size: 15px;
   font-weight: 400;
-  color: var(--inkBody);
-  max-width: 720px;
-  line-height: 1.65;
+  color: var(--inkMuted);
+  max-width: 520px;
+  line-height: 1.55;
 }
 .rbz-view-all {
   font-size: 13px;
