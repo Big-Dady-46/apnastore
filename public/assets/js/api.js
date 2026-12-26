@@ -568,7 +568,20 @@
         return;
       }
 
-      body.innerHTML = cart
+      const threshold = Number(this.settings.freeShippingThreshold ?? 5000);
+      const remaining = Math.max(0, threshold - totals.subtotal);
+      const pct = Math.min(100, Math.round((totals.subtotal / Math.max(1, threshold)) * 100));
+      const shipBarHTML = `
+        <div class="rbz-ship-bar ${remaining === 0 ? 'unlocked' : ''}">
+          <div class="rbz-ship-bar-text">
+            ${this.icon(remaining === 0 ? 'check' : 'truck')}
+            <span>${remaining === 0 ? 'You unlocked <strong>FREE Delivery!</strong>' : `Add <strong>${this.formatPrice(remaining)}</strong> more for <strong>FREE Delivery</strong>`}</span>
+          </div>
+          <div class="rbz-ship-track"><div class="rbz-ship-fill" style="width:${pct}%"></div></div>
+        </div>
+      `;
+
+      body.innerHTML = shipBarHTML + cart
         .map((item) => `
           <div class="rbz-mini-item">
             <img src="${this.escapeHtml(item.image)}" alt="${this.escapeHtml(item.name)}" />

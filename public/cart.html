@@ -59,9 +59,19 @@
           else if (appliedCoupon.type === 'shipping') shipping = 0;
         }
         const grand = Math.max(0, t.subtotal - discount + shipping);
+        const threshold = Number(RBZ.settings.freeShippingThreshold ?? 5000);
+        const remaining = Math.max(0, threshold - t.subtotal);
+        const shipPct = Math.min(100, Math.round((t.subtotal / Math.max(1, threshold)) * 100));
 
         root.innerHTML = `
-          <div class="rbz-two-col">
+          <div class="rbz-ship-bar ${remaining === 0 ? 'unlocked' : ''}" style="margin:24px 0 0;">
+            <div class="rbz-ship-bar-text">
+              ${RBZ.icon(remaining === 0 ? 'check' : 'truck')}
+              <span>${remaining === 0 ? 'You unlocked <strong>FREE Nationwide Delivery!</strong>' : `Add <strong>${RBZ.formatPrice(remaining)}</strong> more for <strong>FREE Nationwide Delivery</strong>`}</span>
+            </div>
+            <div class="rbz-ship-track"><div class="rbz-ship-fill" style="width:${shipPct}%"></div></div>
+          </div>
+          <div class="rbz-two-col" style="padding-top:20px;">
             <div class="rbz-card" style="overflow-x:auto;">
               <table class="rbz-cart-table">
                 <thead>
