@@ -125,8 +125,9 @@ button, input, select, textarea { font-family: var(--fontBody); }
 }
 .rbz-btn-primary:hover {
   background: var(--brandHover);
-  transform: translateY(-1px);
-  box-shadow: 0 6px 18px rgba(11, 110, 79, 0.2);
+  color: #fff;
+  transform: none;
+  box-shadow: none;
 }
 
 .rbz-btn-secondary {
@@ -135,7 +136,9 @@ button, input, select, textarea { font-family: var(--fontBody); }
 }
 .rbz-btn-secondary:hover {
   background: var(--brand);
-  transform: translateY(-1px);
+  color: #fff;
+  transform: none;
+  box-shadow: none;
 }
 
 .rbz-btn-outline {
@@ -144,18 +147,22 @@ button, input, select, textarea { font-family: var(--fontBody); }
   border-color: var(--border);
 }
 .rbz-btn-outline:hover {
-  border-color: var(--ink);
-  background: var(--bgSubtle);
+  border-color: var(--brand);
+  color: var(--brand);
+  background: #fff;
+  box-shadow: none;
 }
 
 .rbz-btn-light {
   background: #fff;
   color: var(--ink);
-  box-shadow: var(--shadow-sm);
+  box-shadow: none;
 }
 .rbz-btn-light:hover {
-  background: var(--surfaceMint);
+  background: #fff;
   color: var(--brand);
+  box-shadow: none;
+  transform: none;
 }
 
 .rbz-btn-sm { padding: 8px 16px; font-size: 12.5px; }
