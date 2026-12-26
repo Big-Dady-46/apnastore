@@ -427,19 +427,20 @@ button, input, select, textarea { font-family: var(--fontBody); }
 /* Sub-navigation */
 .rbz-navbar { border-top: 1px solid #EFF3F1; background: #fff; }
 .rbz-navbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
-.rbz-nav-links { display: flex; align-items: center; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+.rbz-nav-links { display: flex; align-items: center; gap: 2px; overflow-x: auto; scrollbar-width: none; min-width: 0; flex: 1; }
 .rbz-nav-links::-webkit-scrollbar { display: none; }
 .rbz-nav-links a {
-  padding: 7px 13px;
-  font-size: 13px;
+  padding: 6px 10px;
+  font-size: 12.5px;
   font-weight: 500;
   color: var(--inkBody);
   border-radius: 999px;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 .rbz-nav-links a:hover, .rbz-nav-links a.active { color: var(--brand); background: var(--surfaceMint); font-weight: 600; }
 .rbz-nav-hot { color: var(--brand) !important; font-weight: 600 !important; }
-.rbz-nav-support { display: flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600; color: var(--inkMuted); white-space: nowrap; }
+.rbz-nav-support { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--inkMuted); white-space: nowrap; flex-shrink: 0; }
 
 /* ---------- Hero Section (Apple/Anker Editorial Split) ---------- */
 .rbz-hero-section { padding: 24px 0 20px; }

@@ -299,8 +299,17 @@
         const catOptions = this.categories
           .map((c) => `<option value="${this.escapeHtml(c.slug)}">${this.escapeHtml(c.name)}</option>`)
           .join('');
-        const navCats = this.categories.slice(0, 6)
-          .map((c) => `<a href="/shop?category=${encodeURIComponent(c.slug)}" class="${activeNav === c.slug ? 'active' : ''}">${this.escapeHtml(c.name)}</a>`)
+        const shortNavNames = {
+          'earbuds-audio': 'Earbuds',
+          'headphones': 'Headphones',
+          'smart-watches': 'Watches',
+          'chargers-cables': 'Chargers',
+          'cases-protection': 'Cases',
+          'mobile-gaming': 'Gaming',
+          'power-banks': 'Power Banks'
+        };
+        const navCats = this.categories
+          .map((c) => `<a href="/shop?category=${encodeURIComponent(c.slug)}" class="${activeNav === c.slug ? 'active' : ''}">${this.escapeHtml(shortNavNames[c.slug] || c.name)}</a>`)
           .join('');
 
         headerHost.innerHTML = `
@@ -359,10 +368,10 @@
               <div class="rbz-container rbz-navbar-inner">
                 <div class="rbz-nav-links">
                   <a href="/" class="${activeNav === 'home' ? 'active' : ''}">Home</a>
-                  <a href="/shop" class="${activeNav === 'shop' ? 'active' : ''}">All Accessories</a>
+                  <a href="/shop" class="${activeNav === 'shop' ? 'active' : ''}">Shop</a>
                   ${navCats}
                   <a href="/shop?sort=discount" class="rbz-nav-hot">${this.icon('zap')} Deals</a>
-                  <a href="/track-order" class="${activeNav === 'track' ? 'active' : ''}">Track Order</a>
+                  <a href="/track-order" class="${activeNav === 'track' ? 'active' : ''}">Track</a>
                 </div>
                 <div class="rbz-nav-support">
                   ${this.icon('phone')}
