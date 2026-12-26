@@ -879,8 +879,16 @@ button, input, select, textarea { font-family: var(--fontBody); }
   color: #4D6057;
   transition: border-color 0.22s ease, background-color 0.22s ease, color 0.22s ease;
 }
-.rbz-brand-card.italic { font-style: italic; }
-.rbz-brand-card.lower { text-transform: none; letter-spacing: -0.02em; font-size: 20px; }
+.rbz-brand-card img {
+  height: 28px;
+  width: auto;
+  max-width: 118px;
+  object-fit: contain;
+  opacity: 0.68;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+.rbz-brand-card img.wide { height: 22px; max-width: 132px; }
+.rbz-brand-card:hover img { opacity: 1; transform: scale(1.06); }
 .rbz-brand-card:hover {
   border-color: var(--brand);
   background: var(--surfaceMint);
