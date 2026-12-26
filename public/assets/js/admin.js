@@ -138,37 +138,48 @@
 
     document.getElementById('sec-dashboard').innerHTML = `
       <div class="adm-kpi-grid">
-        <div class="adm-kpi hero">
-          <div>
-            <span>Total Sales Revenue</span>
-            <strong>${fmt(m.totalRevenue)}</strong>
-            <small>Delivered: ${fmt(m.deliveredRevenue)}</small>
+        <div class="adm-kpi tone-emerald">
+          <div class="adm-kpi-top">
+            <span class="adm-kpi-label">Total Sales Revenue</span>
+            <div class="adm-kpi-icon">
+              <svg class="rbz-ic" viewBox="0 0 24 24"><rect class="duotone" x="3" y="5" width="18" height="14" rx="3"/><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/><circle cx="16.5" cy="14.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+            </div>
           </div>
-          <div class="adm-kpi-icon"><i class="fas fa-wallet"></i></div>
+          <div class="adm-kpi-val">${fmt(m.totalRevenue)}</div>
+          <span class="adm-kpi-meta emerald">Delivered: ${fmt(m.deliveredRevenue)}</span>
         </div>
-        <div class="adm-kpi">
-          <div>
-            <span>Total Orders</span>
-            <strong>${m.totalOrders}</strong>
-            <small style="color:#B45309;">${m.pendingOrders} pending</small>
+
+        <div class="adm-kpi tone-teal">
+          <div class="adm-kpi-top">
+            <span class="adm-kpi-label">Total Orders</span>
+            <div class="adm-kpi-icon teal">
+              <svg class="rbz-ic" viewBox="0 0 24 24"><path class="duotone" d="M6 8h12l1.2 12H4.8L6 8Z"/><path d="M6 8h12l1.2 12H4.8L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+            </div>
           </div>
-          <div class="adm-kpi-icon emerald"><i class="fas fa-shopping-bag"></i></div>
+          <div class="adm-kpi-val">${m.totalOrders}</div>
+          <span class="adm-kpi-meta amber">${m.pendingOrders} pending</span>
         </div>
-        <div class="adm-kpi">
-          <div>
-            <span>Active Products</span>
-            <strong>${m.activeProducts} <span style="font-size:14px;color:#708078;font-weight:500;">/ ${m.totalProducts}</span></strong>
-            <small>${m.hiddenProducts} hidden</small>
+
+        <div class="adm-kpi tone-amber">
+          <div class="adm-kpi-top">
+            <span class="adm-kpi-label">Active Products</span>
+            <div class="adm-kpi-icon amber">
+              <svg class="rbz-ic" viewBox="0 0 24 24"><path class="duotone" d="M12 2.8 20 7.2v9.6L12 21.2 4 16.8V7.2l8-4.4Z"/><path d="M12 2.8 20 7.2v9.6L12 21.2 4 16.8V7.2l8-4.4Z"/><path d="m4 7.2 8 4.6 8-4.6M12 11.8v9.4"/></svg>
+            </div>
           </div>
-          <div class="adm-kpi-icon amber"><i class="fas fa-boxes"></i></div>
+          <div class="adm-kpi-val">${m.activeProducts}<span class="denom">/ ${m.totalProducts}</span></div>
+          <span class="adm-kpi-meta emerald">${m.hiddenProducts} hidden</span>
         </div>
-        <div class="adm-kpi">
-          <div>
-            <span>Low Stock Alerts</span>
-            <strong>${m.lowStockCount}</strong>
-            <small style="color:#DC2626;">≤ 10 units left</small>
+
+        <div class="adm-kpi tone-rose">
+          <div class="adm-kpi-top">
+            <span class="adm-kpi-label">Low Stock Alerts</span>
+            <div class="adm-kpi-icon rose">
+              <svg class="rbz-ic" viewBox="0 0 24 24"><path class="duotone" d="M12 3.5 21 19.5H3L12 3.5Z"/><path d="M12 3.5 21 19.5H3L12 3.5Z"/><path d="M12 10v4.2M12 16.8h.01"/></svg>
+            </div>
           </div>
-          <div class="adm-kpi-icon rose"><i class="fas fa-exclamation-triangle"></i></div>
+          <div class="adm-kpi-val">${m.lowStockCount}</div>
+          <span class="adm-kpi-meta rose">≤ 10 units left</span>
         </div>
       </div>
 
