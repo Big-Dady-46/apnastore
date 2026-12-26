@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Track Order &amp; Wishlist — Algofort</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg?v=3" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="/assets/fonts/google-fonts-0.css" />
+  <link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css" />
+  <link rel="stylesheet" href="/assets/css/store.css" />
+</head>
+<body>
+  <div id="rbz-header-root"></div>
+
+  <div class="rbz-breadcrumb">
+    <div class="rbz-container rbz-breadcrumb-inner">
+      <h1>Track Order &amp; Wishlist</h1>
+      <div class="rbz-crumb-trail">
+        <a href="/">Home</a>
+        <i class="fas fa-chevron-right" style="font-size:10px;"></i>
+        <span>Account</span>
+      </div>
+    </div>
+  </div>
+
+  <main class="rbz-container" style="padding-top:32px;padding-bottom:60px;">
+    <div class="rbz-tabs" style="margin-bottom:24px;">
+      <button type="button" class="rbz-tab-btn active" id="tab-track">Track My Order</button>
+      <button type="button" class="rbz-tab-btn" id="tab-wish">My Wishlist</button>
+    </div>
+
+    <section id="pane-track">
+      <div class="rbz-card" style="max-width:780px;margin:0 auto 24px;">
+        <h3 style="margin:0 0 6px;font-size:20px;color:#0F1F18;">Check Live Order Status</h3>
+        <p style="margin:0 0 16px;font-size:14px;color:#6B7F76;">Enter your Order ID (e.g. <strong>RBZ-1001</strong>) or mobile phone number.</p>
+        <form id="track-form" style="display:flex;gap:10px;flex-wrap:wrap;">
+          <input id="track-input" class="rbz-input" style="flex:1;min-width:220px;" placeholder="RBZ-1001 or 0300-1234567" required />
+          <button type="submit" class="rbz-btn rbz-btn-primary"><i class="fas fa-search"></i> Track Order</button>
+        </form>
+      </div>
+      <div id="track-results" style="max-width:780px;margin:0 auto;"></div>
+    </section>
+
+    <section id="pane-wish" hidden>
+      <div class="rbz-product-grid" id="wish-grid"></div>
+    </section>
+  </main>
+
+  <div id="rbz-footer-root"></div>
+
+  <script src="/assets/js/api.js"></script>
+  <script>
+    (async function () {
+      await RBZ.mountLayout('track');
+      const params = new URLSearchParams(window.location.search);
+      const tabTrack = document.getElementById('tab-track');
+      const tabWish = document.getElementById('tab-wish');
+      const paneTrack = document.getElementById('pane-track');
+      const paneWish = document.getElementById('pane-wish');
+      const results = document.getElementById('track-results');
+
+      function setTab(which) {
+        const isWish = which === 'wishlist';
+        tabTrack.classList.toggle('active', !isWish);
+        tabWish.classList.toggle('active', isWish);
+        paneTrack.hidden = isWish;
+        paneWish.hidden = !isWish;
+        if (isWish) renderWishlist();
+      }
+      tabTrack.onclick = () => setTab('track');
+      tabWish.onclick = () => setTab('wishlist');
+
+      function renderWishlist() {
+        const list = RBZ.getWishlist();
+        const grid = document.getElementById('wish-grid');
+        if (!list.length) {
+          grid.innerHTML = `<div class="rbz-empty" style="grid-column:1/-1;"><i class="far fa-heart"></i><h3>No saved items yet</h3><p>Tap the heart icon on any accessory to save it here.</p><a href="/shop" class="rbz-btn rbz-btn-primary">Browse Accessories</a></div>`;
+          return;
+        }
+        grid.innerHTML = list.map((w) => `
+          <article class="rbz-product-card">
+            <div class="rbz-product-thumb">
+              <a href="/product/${encodeURIComponent(w.slug || w.id)}" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;">
+                <img src="${RBZ.escapeHtml(w.image)}" alt="${RBZ.escapeHtml(w.name)}" />
+              </a>
+            </div>
+            <div class="rbz-product-body">
+              <div class="rbz-product-cat">${RBZ.escapeHtml(w.categoryName || 'Accessory')}</div>
+              <h3 class="rbz-product-title"><a href="/product/${encodeURIComponent(w.slug || w.id)}">${RBZ.escapeHtml(w.name)}</a></h3>
+              <div class="rbz-price-row"><span class="rbz-price-now">${RBZ.formatPrice(w.price)}</span></div>
+              <div class="rbz-card-actions">
+                <a href="/product/${encodeURIComponent(w.slug || w.id)}" class="rbz-btn rbz-btn-primary rbz-btn-sm" style="flex:1;">View Product</a>
+                <button type="button" class="rbz-btn rbz-btn-outline rbz-btn-sm" onclick="RBZ.toggleWishlist({id:'${RBZ.escapeHtml(w.id)}'}); location.reload();"><i class="fas fa-trash"></i></button>
+              </div>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      const steps = ['Pending', 'Confirmed', 'Packed', 'Shipped', 'Delivered'];
+      async function lookup(q) {
+        results.innerHTML = `<div style="text-align:center;padding:24px;color:#6B7F76;"><i class="fas fa-spinner fa-spin"></i> Searching orders...</div>`;
+        try {
+          const data = await RBZ.api(`/api/orders/track?q=${encodeURIComponent(q)}`);
+          results.innerHTML = data.orders.map((o) => {
+            const idx = steps.indexOf(o.status);
+            return `
+              <div class="rbz-card" style="margin-bottom:18px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:1px solid #eef0f4;padding-bottom:12px;">
+                  <div>
+                    <strong style="font-size:18px;color:#0B6E4F;">${RBZ.escapeHtml(o.orderNumber)}</strong>
+                    <div style="font-size:12.5px;color:#6B7F76;">Placed on ${new Date(o.createdAt).toLocaleString()}</div>
+                  </div>
+                  <span style="padding:5px 12px;border-radius:999px;background:#E8F5EE;color:#0B6E4F;font-weight:700;font-size:12.5px;">${RBZ.escapeHtml(o.status)}</span>
+                </div>
+                ${o.status === 'Cancelled' ? `<div style="padding:14px;background:#feeceb;color:#b91c1c;border-radius:8px;margin:16px 0;font-weight:600;">This order was cancelled.</div>` : `
+                  <div class="rbz-stepper">
+                    ${steps.map((s, i) => `
+                      <div class="rbz-step ${i < idx ? 'done' : i === idx ? 'current' : ''}">
+                        <div class="rbz-step-dot">${i < idx ? '✓' : i + 1}</div>
+                        <span>${s}</span>
+                      </div>
+                    `).join('')}
+                  </div>
+                `}
+                <div>
+                  ${o.items.map((it) => `
+                    <div class="rbz-mini-item">
+                      <img src="${RBZ.escapeHtml(it.image)}" alt="${RBZ.escapeHtml(it.name)}" />
+                      <div style="flex:1;">
+                        <strong style="font-size:13.5px;color:#0F1F18;">${RBZ.escapeHtml(it.name)}</strong>
+                        <div style="font-size:12px;color:#6B7F76;">${RBZ.escapeHtml(it.variant)} × ${it.qty}</div>
+                      </div>
+                      <strong>${RBZ.formatPrice(it.price * it.qty)}</strong>
+                    </div>
+                  `).join('')}
+                </div>
+                <div class="rbz-summary-row total" style="border-top:1px solid #eef0f4;">
+                  <span>Total (${RBZ.escapeHtml(o.paymentMethod)})</span>
+                  <span>${RBZ.formatPrice(o.total)}</span>
+                </div>
+              </div>
+            `;
+          }).join('');
+        } catch (err) {
+          results.innerHTML = `<div class="rbz-card" style="text-align:center;color:#b91c1c;">${RBZ.escapeHtml(err.message)}</div>`;
+        }
+      }
+
+      document.getElementById('track-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        lookup(document.getElementById('track-input').value.trim());
+      });
+
+      if (params.get('tab') === 'wishlist' || window.location.pathname === '/wishlist') {
+        setTab('wishlist');
+      } else if (params.get('q')) {
+        document.getElementById('track-input').value = params.get('q');
+        lookup(params.get('q'));
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — Algofort</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg?v=3" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="/assets/fonts/google-fonts-0.css" />
+  <link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css" />
+  <link rel="stylesheet" href="/assets/css/store.css" />
+</head>
+<body>
+  <div id="rbz-header-root"></div>
+
+  <div class="rbz-breadcrumb">
+    <div class="rbz-container rbz-breadcrumb-inner">
+      <h1>Secure Checkout</h1>
+      <div class="rbz-crumb-trail">
+        <a href="/">Home</a>
+        <i class="fas fa-chevron-right" style="font-size:10px;"></i>
+        <a href="/cart">Cart</a>
+        <i class="fas fa-chevron-right" style="font-size:10px;"></i>
+        <span>Checkout</span>
+      </div>
+    </div>
+  </div>
+
+  <main class="rbz-container" id="rbz-checkout-root"></main>
+
+  <div id="rbz-footer-root"></div>
+
+  <script src="/assets/js/api.js"></script>
+  <script>
+    (async function () {
+      await RBZ.mountLayout('checkout');
+      const root = document.getElementById('rbz-checkout-root');
+      const cart = RBZ.getCart();
+      const coupon = JSON.parse(sessionStorage.getItem('rbz_coupon') || 'null');
+
+      if (!cart.length) {
+        root.innerHTML = `
+          <div class="rbz-empty" style="padding:80px 20px;">
+            <i class="fas fa-shopping-bag"></i>
+            <h2>Your cart is empty</h2>
+            <p>Add some mobile accessories before checking out.</p>
+            <a href="/shop" class="rbz-btn rbz-btn-primary">Browse Store</a>
+          </div>
+        `;
+        return;
+      }
+
+      const t = RBZ.cartTotals();
+      let discount = 0;
+      let shipping = t.shipping;
+      if (coupon) {
+        if (coupon.type === 'percent') discount = Math.round((t.subtotal * coupon.value) / 100);
+        else if (coupon.type === 'fixed') discount = Math.min(t.subtotal, coupon.value);
+        else if (coupon.type === 'shipping') shipping = 0;
+      }
+      const grand = Math.max(0, t.subtotal - discount + shipping);
+
+      root.innerHTML = `
+        <form id="rbz-checkout-form" class="rbz-two-col">
+          <div class="rbz-card">
+            <h3 style="margin:0 0 18px;font-size:19px;color:#0F1F18;">Delivery Information</h3>
+            <div class="rbz-form-grid">
+              <div class="rbz-field">
+                <label for="co-name">Full Name *</label>
+                <input id="co-name" class="rbz-input" required placeholder="e.g. Muhammad Ali" />
+              </div>
+              <div class="rbz-field">
+                <label for="co-phone">Mobile Number *</label>
+                <input id="co-phone" class="rbz-input" required placeholder="e.g. 0300-1234567" />
+              </div>
+              <div class="rbz-field">
+                <label for="co-email">Email (Optional)</label>
+                <input id="co-email" type="email" class="rbz-input" placeholder="you@example.com" />
+              </div>
+              <div class="rbz-field">
+                <label for="co-city">City *</label>
+                <input id="co-city" class="rbz-input" required placeholder="Lahore, Karachi, Islamabad..." />
+              </div>
+              <div class="rbz-field full">
+                <label for="co-address">Complete Delivery Address *</label>
+                <textarea id="co-address" class="rbz-input" rows="2" required placeholder="House / Flat #, Street, Block / Area, Landmark"></textarea>
+              </div>
+              <div class="rbz-field full">
+                <label for="co-notes">Order Notes (Optional)</label>
+                <input id="co-notes" class="rbz-input" placeholder="Any special delivery instruction..." />
+              </div>
+            </div>
+
+            <h3 style="margin:26px 0 8px;font-size:19px;color:#0F1F18;">Payment Method</h3>
+            <div class="rbz-payment-options" id="co-pay-options">
+              <label class="rbz-pay-option active">
+                <input type="radio" name="paymentMethod" value="COD" checked />
+                <span><i class="fas fa-money-bill-wave" style="color:#10B981;"></i> Cash on Delivery (COD)</span>
+              </label>
+              <label class="rbz-pay-option">
+                <input type="radio" name="paymentMethod" value="JazzCash" />
+                <span><i class="fas fa-mobile-alt" style="color:#E11D48;"></i> JazzCash Transfer</span>
+              </label>
+              <label class="rbz-pay-option">
+                <input type="radio" name="paymentMethod" value="EasyPaisa" />
+                <span><i class="fas fa-wallet" style="color:#10B981;"></i> EasyPaisa Transfer</span>
+              </label>
+              <label class="rbz-pay-option">
+                <input type="radio" name="paymentMethod" value="Bank Transfer" />
+                <span><i class="fas fa-university" style="color:#0B6E4F;"></i> Bank Transfer</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="rbz-card" style="align-self:start;">
+            <h3 style="margin:0 0 16px;font-size:19px;color:#0F1F18;">Your Order (${t.count})</h3>
+            <div style="max-height:290px;overflow-y:auto;margin-bottom:14px;">
+              ${cart.map((item) => `
+                <div class="rbz-mini-item">
+                  <img src="${RBZ.escapeHtml(item.image)}" alt="${RBZ.escapeHtml(item.name)}" />
+                  <div style="flex:1;min-width:0;">
+                    <div style="font-weight:700;font-size:13.5px;color:#0F1F18;">${RBZ.escapeHtml(item.name)}</div>
+                    <div style="font-size:12px;color:#6B7F76;">${RBZ.escapeHtml(item.variant)} × ${item.qty}</div>
+                  </div>
+                  <strong style="font-size:13.5px;color:#0B6E4F;white-space:nowrap;">${RBZ.formatPrice(item.price * item.qty)}</strong>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="rbz-summary-row"><span>Subtotal</span><strong>${RBZ.formatPrice(t.subtotal)}</strong></div>
+            ${discount > 0 ? `<div class="rbz-summary-row" style="color:#10B981;"><span>Discount (${RBZ.escapeHtml(coupon.code)})</span><strong>-${RBZ.formatPrice(discount)}</strong></div>` : ''}
+            <div class="rbz-summary-row"><span>Shipping</span><strong>${shipping === 0 ? '<span style="color:#10B981;">FREE</span>' : RBZ.formatPrice(shipping)}</strong></div>
+            <div class="rbz-summary-row total"><span>Total Payable</span><span>${RBZ.formatPrice(grand)}</span></div>
+
+            <button type="submit" id="co-submit-btn" class="rbz-btn rbz-btn-secondary rbz-btn-block" style="margin-top:18px;padding:14px;font-size:15px;">
+              <i class="fas fa-check-circle"></i> Place Order Now
+            </button>
+          </div>
+        </form>
+      `;
+
+      document.querySelectorAll('.rbz-pay-option').forEach((label) => {
+        label.addEventListener('click', () => {
+          document.querySelectorAll('.rbz-pay-option').forEach((l) => l.classList.remove('active'));
+          label.classList.add('active');
+        });
+      });
+
+      document.getElementById('rbz-checkout-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('co-submit-btn');
+        btn.disabled = true;
+        btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Placing Order...`;
+        try {
+          const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked')?.value || 'COD';
+          const res = await RBZ.api('/api/orders', {
+            method: 'POST',
+            body: {
+              customerName: document.getElementById('co-name').value.trim(),
+              phone: document.getElementById('co-phone').value.trim(),
+              email: document.getElementById('co-email').value.trim(),
+              city: document.getElementById('co-city').value.trim(),
+              address: document.getElementById('co-address').value.trim(),
+              notes: document.getElementById('co-notes').value.trim(),
+              paymentMethod,
+              couponCode: coupon ? coupon.code : '',
+              items: cart.map((i) => ({ productId: i.productId, variant: i.variant, qty: i.qty, name: i.name }))
+            }
+          });
+          RBZ.clearCart();
+          sessionStorage.removeItem('rbz_coupon');
+          const o = res.order;
+          root.innerHTML = `
+            <div class="rbz-card" style="max-width:680px;margin:40px auto 70px;text-align:center;padding:42px 30px;">
+              <div style="width:68px;height:68px;border-radius:50%;background:#E8F5EE;color:#10B981;display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 16px;">
+                <i class="fas fa-check"></i>
+              </div>
+              <h2 style="margin:0 0 8px;font-size:28px;color:#0F1F18;">Thank You! Order Placed</h2>
+              <p style="color:#3E524A;margin:0 0 22px;">Your order has been received and is now visible in our Admin Dashboard for confirmation &amp; dispatch.</p>
+              <div style="background:#F4F7F5;border:1px solid #E1EAE5;border-radius:10px;padding:18px;text-align:left;margin-bottom:24px;">
+                <div class="rbz-summary-row"><span>Order ID</span><strong style="color:#0B6E4F;font-size:17px;">${RBZ.escapeHtml(o.orderNumber)}</strong></div>
+                <div class="rbz-summary-row"><span>Customer</span><strong>${RBZ.escapeHtml(o.customerName)} (${RBZ.escapeHtml(o.phone)})</strong></div>
+                <div class="rbz-summary-row"><span>Delivery</span><strong>${RBZ.escapeHtml(o.address)}, ${RBZ.escapeHtml(o.city)}</strong></div>
+                <div class="rbz-summary-row"><span>Payment</span><strong>${RBZ.escapeHtml(o.paymentMethod)}</strong></div>
+                <div class="rbz-summary-row total"><span>Total Amount</span><span>${RBZ.formatPrice(o.total)}</span></div>
+              </div>
+              <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+                <a href="/track-order?q=${encodeURIComponent(o.orderNumber)}" class="rbz-btn rbz-btn-primary">Track Order</a>
+                <a href="/shop" class="rbz-btn rbz-btn-outline">Continue Shopping</a>
+              </div>
+            </div>
+          `;
+        } catch (err) {
+          RBZ.toast(err.message, 'error');
+          btn.disabled = false;
+          btn.innerHTML = `<i class="fas fa-check-circle"></i> Place Order Now`;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

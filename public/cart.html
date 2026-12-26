@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopping Cart — Algofort</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg?v=3" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="/assets/fonts/google-fonts-0.css" />
+  <link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css" />
+  <link rel="stylesheet" href="/assets/css/store.css" />
+</head>
+<body>
+  <div id="rbz-header-root"></div>
+
+  <div class="rbz-breadcrumb">
+    <div class="rbz-container rbz-breadcrumb-inner">
+      <h1>Shopping Cart</h1>
+      <div class="rbz-crumb-trail">
+        <a href="/">Home</a>
+        <i class="fas fa-chevron-right" style="font-size:10px;"></i>
+        <span>Cart</span>
+      </div>
+    </div>
+  </div>
+
+  <main class="rbz-container" id="rbz-cart-root"></main>
+
+  <div id="rbz-footer-root"></div>
+
+  <script src="/assets/js/api.js"></script>
+  <script>
+    (async function () {
+      await RBZ.mountLayout('cart');
+      const root = document.getElementById('rbz-cart-root');
+      let appliedCoupon = JSON.parse(sessionStorage.getItem('rbz_coupon') || 'null');
+
+      function render() {
+        const cart = RBZ.getCart();
+        if (!cart.length) {
+          root.innerHTML = `
+            <div class="rbz-empty" style="padding:80px 20px;">
+              <i class="fas fa-shopping-bag"></i>
+              <h2>Your cart is currently empty</h2>
+              <p>Looks like you haven't added any mobile accessories yet.</p>
+              <a href="/shop" class="rbz-btn rbz-btn-primary">Start Shopping</a>
+            </div>
+          `;
+          return;
+        }
+        const t = RBZ.cartTotals();
+        let discount = 0;
+        let shipping = t.shipping;
+        if (appliedCoupon) {
+          if (appliedCoupon.type === 'percent') discount = Math.round((t.subtotal * appliedCoupon.value) / 100);
+          else if (appliedCoupon.type === 'fixed') discount = Math.min(t.subtotal, appliedCoupon.value);
+          else if (appliedCoupon.type === 'shipping') shipping = 0;
+        }
+        const grand = Math.max(0, t.subtotal - discount + shipping);
+
+        root.innerHTML = `
+          <div class="rbz-two-col">
+            <div class="rbz-card" style="overflow-x:auto;">
+              <table class="rbz-cart-table">
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Total</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${cart.map((item) => `
+                    <tr>
+                      <td>
+                        <div class="rbz-cart-prod">
+                          <img src="${RBZ.escapeHtml(item.image)}" alt="${RBZ.escapeHtml(item.name)}" />
+                          <div>
+                            <a href="/product/${encodeURIComponent(item.slug || item.productId)}" style="font-weight:700;color:#0F1F18;font-size:14.5px;">${RBZ.escapeHtml(item.name)}</a>
+                            <div style="font-size:12.5px;color:#6B7F76;">Option: ${RBZ.escapeHtml(item.variant)}</div>
+                          </div>
+                        </div>
+                      </td>
+                      <td style="font-weight:700;white-space:nowrap;">${RBZ.formatPrice(item.price)}</td>
+                      <td>
+                        <div class="rbz-qty-box" style="height:36px;">
+                          <button type="button" style="height:34px;width:30px;" onclick="RBZ.updateCartQty('${RBZ.escapeHtml(item.productId)}','${RBZ.escapeHtml(item.variant)}',${item.qty - 1})">-</button>
+                          <input type="text" readonly value="${item.qty}" style="height:34px;width:36px;" />
+                          <button type="button" style="height:34px;width:30px;" onclick="RBZ.updateCartQty('${RBZ.escapeHtml(item.productId)}','${RBZ.escapeHtml(item.variant)}',${item.qty + 1})">+</button>
+                        </div>
+                      </td>
+                      <td style="font-weight:800;color:#0B6E4F;white-space:nowrap;">${RBZ.formatPrice(item.price * item.qty)}</td>
+                      <td>
+                        <button type="button" onclick="RBZ.removeFromCart('${RBZ.escapeHtml(item.productId)}','${RBZ.escapeHtml(item.variant)}')" style="border:none;background:none;color:#E11D48;cursor:pointer;font-size:15px;">
+                          <i class="fas fa-trash"></i>
+                        </button>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:12px;flex-wrap:wrap;">
+                <a href="/shop" class="rbz-btn rbz-btn-outline rbz-btn-sm"><i class="fas fa-arrow-left"></i> Continue Shopping</a>
+                <button type="button" class="rbz-btn rbz-btn-outline rbz-btn-sm" id="rbz-clear-cart">Clear Cart</button>
+              </div>
+            </div>
+
+            <div class="rbz-card" style="align-self:start;">
+              <h3 style="margin:0 0 16px;font-size:19px;color:#0F1F18;">Order Summary</h3>
+              <div class="rbz-summary-row"><span>Subtotal (${t.count} items)</span><strong>${RBZ.formatPrice(t.subtotal)}</strong></div>
+              ${discount > 0 ? `<div class="rbz-summary-row" style="color:#10B981;"><span>Discount (${RBZ.escapeHtml(appliedCoupon.code)})</span><strong>-${RBZ.formatPrice(discount)}</strong></div>` : ''}
+              <div class="rbz-summary-row"><span>Shipping</span><strong>${shipping === 0 ? '<span style="color:#10B981;">FREE</span>' : RBZ.formatPrice(shipping)}</strong></div>
+              <div class="rbz-summary-row total"><span>Grand Total</span><span>${RBZ.formatPrice(grand)}</span></div>
+
+              <form id="rbz-coupon-form" style="display:flex;gap:8px;margin:18px 0;">
+                <input type="text" class="rbz-input" id="rbz-coupon-input" placeholder="Coupon code (e.g. MOBILE10)" value="${appliedCoupon ? RBZ.escapeHtml(appliedCoupon.code) : ''}" />
+                <button type="submit" class="rbz-btn rbz-btn-outline">Apply</button>
+              </form>
+
+              <a href="/checkout" class="rbz-btn rbz-btn-primary rbz-btn-block" style="padding:14px;">Proceed to Checkout <i class="fas fa-arrow-right"></i></a>
+              <p style="font-size:12px;color:#6B7F76;text-align:center;margin:12px 0 0;">
+                Try promo codes: <strong>MOBILE10</strong>, <strong>SAVE500</strong>, or <strong>FREESHIP</strong>
+              </p>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('rbz-clear-cart')?.addEventListener('click', () => {
+          appliedCoupon = null;
+          sessionStorage.removeItem('rbz_coupon');
+          RBZ.clearCart();
+        });
+
+        document.getElementById('rbz-coupon-form')?.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const code = document.getElementById('rbz-coupon-input').value.trim();
+          if (!code) return;
+          try {
+            const res = await RBZ.api('/api/coupon/validate', {
+              method: 'POST',
+              body: { code, subtotal: t.subtotal }
+            });
+            appliedCoupon = res.coupon;
+            sessionStorage.setItem('rbz_coupon', JSON.stringify(appliedCoupon));
+            RBZ.toast(`Coupon ${appliedCoupon.code} applied!`, 'success');
+            render();
+          } catch (err) {
+            RBZ.toast(err.message, 'error');
+          }
+        });
+      }
+
+      window.addEventListener('rbz:cart-updated', render);
+      render();
+    })();
+  </script>
+</body>
+</html>

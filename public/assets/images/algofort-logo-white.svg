@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 248 44" width="248" height="44" role="img" aria-label="ALGOFORT">
+  <!-- Exact geometric A (no crossbar) with emerald green inner triangle -->
+  <g transform="translate(2, 5)">
+    <path d="M16.5 2L31 32H24.6L16.5 14.5L8.4 32H2L16.5 2Z" fill="#FFFFFF"/>
+    <polygon points="16.5,19.8 21.6,32 11.4,32" fill="#10B981"/>
+  </g>
+  <!-- Bold geometric uppercase LGOFORT matching uploaded wordmark -->
+  <text x="39" y="37" font-family="'Montserrat', 'Plus Jakarta Sans', sans-serif" font-size="33" font-weight="800" letter-spacing="1.6" fill="#FFFFFF">LGOFORT</text>
+</svg>

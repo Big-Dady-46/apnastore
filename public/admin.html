@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — Algofort Mobile Accessories</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg?v=3" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="/assets/fonts/google-fonts-0.css" />
+  <link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css" />
+  <link rel="stylesheet" href="/assets/css/store.css" />
+  <link rel="stylesheet" href="/assets/css/admin.css" />
+</head>
+<body class="admin-body">
+
+  <!-- Login View -->
+  <div class="adm-login-screen" id="adm-login-view">
+    <div class="adm-login-card">
+      <div class="adm-login-brand">
+        <img src="/assets/images/algofort-logo.png?v=4" alt="ALGOFORT" style="height:30px;width:auto;" />
+      </div>
+      <h1>Store Admin Login</h1>
+      <p class="subtitle">Manage products, categories, stock &amp; customer orders</p>
+      <form id="adm-login-form" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="rbz-field">
+          <label for="adm-user">Username</label>
+          <input id="adm-user" class="rbz-input" required placeholder="admin" value="admin" />
+        </div>
+        <div class="rbz-field">
+          <label for="adm-pass">Password</label>
+          <input id="adm-pass" type="password" class="rbz-input" required placeholder="Enter password" />
+        </div>
+        <button type="submit" class="rbz-btn rbz-btn-primary rbz-btn-block" id="adm-login-btn" style="padding:13px;margin-top:4px;">
+          <i class="fas fa-lock"></i> Sign In to Dashboard
+        </button>
+      </form>
+      <div class="adm-cred-hint">
+        Default Login: <strong>admin</strong> / <strong>admin123</strong><br />
+        (Change password anytime inside Store Settings)
+      </div>
+      <div style="text-align:center;margin-top:16px;">
+        <a href="/" style="font-size:13px;color:#0B6E4F;font-weight:600;"><i class="fas fa-arrow-left"></i> Back to Storefront</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin App Shell -->
+  <div class="adm-shell" id="adm-app-view" hidden>
+    <aside class="adm-sidebar">
+      <div class="adm-brand">
+        <img src="/assets/images/algofort-logo.png?v=4" alt="ALGOFORT Admin" style="height:24px;width:auto;" />
+      </div>
+
+      <nav class="adm-nav">
+        <button type="button" class="adm-nav-btn active" data-section="dashboard">
+          <i class="fas fa-chart-line"></i> Dashboard
+        </button>
+        <button type="button" class="adm-nav-btn" data-section="products">
+          <i class="fas fa-box-open"></i> Products
+        </button>
+        <button type="button" class="adm-nav-btn" data-section="categories">
+          <i class="fas fa-th-large"></i> Categories
+        </button>
+        <button type="button" class="adm-nav-btn" data-section="orders">
+          <i class="fas fa-shopping-cart"></i> Orders
+          <span class="pill" id="adm-pending-pill" hidden>0</span>
+        </button>
+        <button type="button" class="adm-nav-btn" data-section="settings">
+          <i class="fas fa-sliders-h"></i> Settings
+        </button>
+      </nav>
+
+      <div class="adm-side-foot">
+        <a href="/" target="_blank" class="adm-nav-btn">
+          <i class="fas fa-external-link-alt"></i> View Live Store
+        </a>
+        <button type="button" class="adm-nav-btn" id="adm-logout-btn">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+      </div>
+    </aside>
+
+    <div class="adm-main">
+      <header class="adm-topbar">
+        <div>
+          <h2 id="adm-page-title">Dashboard Overview</h2>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <button type="button" class="rbz-btn rbz-btn-primary rbz-btn-sm" id="adm-quick-add-product">
+            <i class="fas fa-plus"></i> Add Product
+          </button>
+        </div>
+      </header>
+
+      <main class="adm-content">
+        <!-- SECTION: DASHBOARD -->
+        <section id="sec-dashboard"></section>
+
+        <!-- SECTION: PRODUCTS -->
+        <section id="sec-products" hidden>
+          <div class="adm-panel">
+            <div class="adm-panel-head">
+              <h3>Manage Products</h3>
+              <div class="adm-toolbar">
+                <input type="text" class="rbz-input" id="prod-search" placeholder="Search name, SKU, brand..." style="width:210px;padding:8px 12px;font-size:13px;" />
+                <select class="rbz-input" id="prod-cat-filter" style="width:165px;padding:8px 10px;font-size:13px;">
+                  <option value="all">All Categories</option>
+                </select>
+                <select class="rbz-input" id="prod-status-filter" style="width:140px;padding:8px 10px;font-size:13px;">
+                  <option value="all">All Status</option>
+                  <option value="active">Active (Shown)</option>
+                  <option value="hidden">Hidden</option>
+                  <option value="low">Low Stock (≤10)</option>
+                </select>
+                <button type="button" class="rbz-btn rbz-btn-primary rbz-btn-sm" id="btn-new-product">
+                  <i class="fas fa-plus"></i> Add Product
+                </button>
+              </div>
+            </div>
+            <div class="adm-table-wrap">
+              <table class="adm-table">
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th>Show on Store</th>
+                    <th>Featured</th>
+                    <th style="text-align:right;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="prod-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION: CATEGORIES -->
+        <section id="sec-categories" hidden>
+          <div class="adm-panel">
+            <div class="adm-panel-head">
+              <h3>Manage Categories</h3>
+              <button type="button" class="rbz-btn rbz-btn-primary rbz-btn-sm" id="btn-new-category">
+                <i class="fas fa-plus"></i> Add Category
+              </button>
+            </div>
+            <div class="adm-table-wrap">
+              <table class="adm-table">
+                <thead>
+                  <tr>
+                    <th>Category</th>
+                    <th>Slug</th>
+                    <th>Products</th>
+                    <th>Order</th>
+                    <th>Active</th>
+                    <th style="text-align:right;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="cat-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION: ORDERS -->
+        <section id="sec-orders" hidden>
+          <div class="adm-panel">
+            <div class="adm-panel-head">
+              <h3>Customer Orders</h3>
+              <div class="adm-toolbar">
+                <input type="text" class="rbz-input" id="ord-search" placeholder="Search Order ID, name, phone..." style="width:230px;padding:8px 12px;font-size:13px;" />
+              </div>
+            </div>
+            <div style="padding:12px 20px;border-bottom:1px solid #eef0f4;background:#fafbfe;">
+              <div class="adm-status-tabs" id="ord-status-tabs">
+                <button type="button" class="adm-status-tab active" data-status="All">All</button>
+                <button type="button" class="adm-status-tab" data-status="Pending">Pending</button>
+                <button type="button" class="adm-status-tab" data-status="Confirmed">Confirmed</button>
+                <button type="button" class="adm-status-tab" data-status="Packed">Packed</button>
+                <button type="button" class="adm-status-tab" data-status="Shipped">Shipped</button>
+                <button type="button" class="adm-status-tab" data-status="Delivered">Delivered</button>
+                <button type="button" class="adm-status-tab" data-status="Cancelled">Cancelled</button>
+              </div>
+            </div>
+            <div class="adm-table-wrap">
+              <table class="adm-table">
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>City</th>
+                    <th>Items</th>
+                    <th>Payment</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th style="text-align:right;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="ord-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION: SETTINGS -->
+        <section id="sec-settings" hidden>
+          <div class="adm-dash-grid">
+            <div class="adm-panel">
+              <div class="adm-panel-head"><h3>Store Information</h3></div>
+              <form id="settings-form" style="padding:20px;">
+                <div class="rbz-form-grid">
+                  <div class="rbz-field">
+                    <label>Store Name</label>
+                    <input class="rbz-input" id="set-storeName" required />
+                  </div>
+                  <div class="rbz-field">
+                    <label>Currency Symbol</label>
+                    <input class="rbz-input" id="set-currency" required />
+                  </div>
+                  <div class="rbz-field full">
+                    <label>Tagline</label>
+                    <input class="rbz-input" id="set-tagline" />
+                  </div>
+                  <div class="rbz-field full">
+                    <label>Top Announcement Bar Text</label>
+                    <input class="rbz-input" id="set-announcement" />
+                  </div>
+                  <div class="rbz-field">
+                    <label>Support Phone</label>
+                    <input class="rbz-input" id="set-phone" />
+                  </div>
+                  <div class="rbz-field">
+                    <label>Support Email</label>
+                    <input class="rbz-input" id="set-email" />
+                  </div>
+                  <div class="rbz-field full">
+                    <label>Store Address</label>
+                    <input class="rbz-input" id="set-address" />
+                  </div>
+                  <div class="rbz-field">
+                    <label>Free Shipping Above</label>
+                    <input class="rbz-input" type="number" id="set-freeThreshold" min="0" />
+                  </div>
+                  <div class="rbz-field">
+                    <label>Flat Shipping Fee</label>
+                    <input class="rbz-input" type="number" id="set-flatFee" min="0" />
+                  </div>
+                </div>
+                <button type="submit" class="rbz-btn rbz-btn-primary" style="margin-top:18px;">
+                  <i class="fas fa-save"></i> Save Store Settings
+                </button>
+              </form>
+            </div>
+
+            <div class="adm-panel" style="align-self:start;">
+              <div class="adm-panel-head"><h3>Change Admin Password</h3></div>
+              <form id="password-form" style="padding:20px;display:flex;flex-direction:column;gap:14px;">
+                <div class="rbz-field">
+                  <label>Current Password</label>
+                  <input class="rbz-input" type="password" id="pw-current" required />
+                </div>
+                <div class="rbz-field">
+                  <label>New Password (min 6 chars)</label>
+                  <input class="rbz-input" type="password" id="pw-new" required minlength="6" />
+                </div>
+                <button type="submit" class="rbz-btn rbz-btn-secondary">
+                  <i class="fas fa-key"></i> Update Password
+                </button>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL: PRODUCT ADD / EDIT -->
+  <div class="adm-modal-backdrop" id="modal-product">
+    <div class="adm-modal">
+      <div class="adm-modal-head">
+        <h3 id="modal-product-title">Add New Product</h3>
+        <button type="button" class="adm-icon-btn" data-close-modal="modal-product"><i class="fas fa-times"></i></button>
+      </div>
+      <form id="product-form" style="display:contents;">
+        <div class="adm-modal-body">
+          <input type="hidden" id="pf-id" />
+          <div class="rbz-form-grid">
+            <div class="rbz-field full">
+              <label>Product Name *</label>
+              <input class="rbz-input" id="pf-name" required placeholder="e.g. Anker 20000mAh Power Bank 65W" />
+            </div>
+            <div class="rbz-field">
+              <label>SKU</label>
+              <input class="rbz-input" id="pf-sku" placeholder="Auto-generated if empty" />
+            </div>
+            <div class="rbz-field">
+              <label>Category *</label>
+              <select class="rbz-input" id="pf-category" required></select>
+            </div>
+            <div class="rbz-field">
+              <label>Brand</label>
+              <input class="rbz-input" id="pf-brand" placeholder="Anker, Ugreen, Baseus..." />
+            </div>
+            <div class="rbz-field">
+              <label>Badge</label>
+              <select class="rbz-input" id="pf-badge">
+                <option value="">None</option>
+                <option value="New">New</option>
+                <option value="Hot">Hot</option>
+                <option value="Sale">Sale</option>
+                <option value="Best Seller">Best Seller</option>
+              </select>
+            </div>
+            <div class="rbz-field">
+              <label>Regular Price *</label>
+              <input class="rbz-input" type="number" id="pf-price" required min="1" placeholder="4500" />
+            </div>
+            <div class="rbz-field">
+              <label>Sale Price (0 = No Sale)</label>
+              <input class="rbz-input" type="number" id="pf-salePrice" min="0" value="0" />
+            </div>
+            <div class="rbz-field">
+              <label>Stock Quantity *</label>
+              <input class="rbz-input" type="number" id="pf-stock" required min="0" value="15" />
+            </div>
+            <div class="rbz-field">
+              <label>Variants / Colors (comma-separated)</label>
+              <input class="rbz-input" id="pf-variants" placeholder="Black, White, Blue" />
+            </div>
+
+            <div class="rbz-field full">
+              <label>Product Image (Upload file OR paste URL)</label>
+              <div class="adm-upload-box">
+                <img id="pf-img-preview" class="adm-upload-preview" src="/assets/images/deep-white-headset.webp" alt="Preview" />
+                <div style="flex:1;display:flex;flex-direction:column;gap:8px;">
+                  <input type="file" id="pf-img-file" accept="image/*" style="font-size:13px;" />
+                  <input class="rbz-input" id="pf-image" placeholder="/assets/images/... or https://..." />
+                </div>
+              </div>
+            </div>
+
+            <div class="rbz-field full">
+              <label>Description</label>
+              <textarea class="rbz-input" id="pf-description" rows="3" placeholder="Describe key features, compatibility, warranty..."></textarea>
+            </div>
+
+            <div class="rbz-field full" style="flex-direction:row;gap:22px;flex-wrap:wrap;padding-top:4px;">
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                <input type="checkbox" id="pf-active" checked /> Show on Store (Active)
+              </label>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                <input type="checkbox" id="pf-featured" /> Featured Product
+              </label>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                <input type="checkbox" id="pf-trending" /> Trending
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="adm-modal-foot">
+          <button type="button" class="rbz-btn rbz-btn-outline" data-close-modal="modal-product">Cancel</button>
+          <button type="submit" class="rbz-btn rbz-btn-primary" id="pf-save-btn"><i class="fas fa-save"></i> Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CATEGORY ADD / EDIT -->
+  <div class="adm-modal-backdrop" id="modal-category">
+    <div class="adm-modal" style="max-width:520px;">
+      <div class="adm-modal-head">
+        <h3 id="modal-category-title">Add Category</h3>
+        <button type="button" class="adm-icon-btn" data-close-modal="modal-category"><i class="fas fa-times"></i></button>
+      </div>
+      <form id="category-form" style="display:contents;">
+        <div class="adm-modal-body">
+          <input type="hidden" id="cf-id" />
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div class="rbz-field">
+              <label>Category Name *</label>
+              <input class="rbz-input" id="cf-name" required placeholder="e.g. Power Banks" />
+            </div>
+            <div class="rbz-field">
+              <label>Description</label>
+              <input class="rbz-input" id="cf-desc" placeholder="Short description..." />
+            </div>
+            <div class="rbz-field">
+              <label>Image URL</label>
+              <input class="rbz-input" id="cf-image" placeholder="/assets/images/..." />
+            </div>
+            <div class="rbz-field">
+              <label>Sort Order</label>
+              <input class="rbz-input" type="number" id="cf-order" value="1" min="1" />
+            </div>
+            <label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:13.5px;cursor:pointer;">
+              <input type="checkbox" id="cf-active" checked /> Visible on Storefront
+            </label>
+          </div>
+        </div>
+        <div class="adm-modal-foot">
+          <button type="button" class="rbz-btn rbz-btn-outline" data-close-modal="modal-category">Cancel</button>
+          <button type="submit" class="rbz-btn rbz-btn-primary">Save Category</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ORDER DETAIL & INVOICE -->
+  <div class="adm-modal-backdrop" id="modal-order">
+    <div class="adm-modal">
+      <div class="adm-modal-head">
+        <h3 id="modal-order-title">Order Details</h3>
+        <button type="button" class="adm-icon-btn no-print" data-close-modal="modal-order"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="adm-modal-body" id="modal-order-body"></div>
+      <div class="adm-modal-foot">
+        <button type="button" class="rbz-btn rbz-btn-outline" onclick="window.print()"><i class="fas fa-print"></i> Print Invoice</button>
+        <button type="button" class="rbz-btn rbz-btn-primary" id="ord-save-btn"><i class="fas fa-save"></i> Update Order</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+/* =====================================================================
+   Algofort Motion System — Smooth Entrance & Hover Animations
+   Hardware-accelerated (transform & opacity only) • 60fps
+===================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero Staggered Entrance */
+  @keyframes afFadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes afFadeScale {
+    from { opacity: 0; transform: scale(0.94) translateY(14px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  @keyframes afFloatSlow {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+  }
+  @keyframes afSlideInLeft {
+    from { opacity: 0; transform: translateX(-18px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .rbz-hero-slide.active .rbz-hero-kicker {
+    animation: afFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .rbz-hero-slide.active h1,
+  .rbz-hero-slide.active h2 {
+    animation: afFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+  }
+  .rbz-hero-slide.active p {
+    animation: afFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+  }
+  .rbz-hero-slide.active .rbz-hero-cta-row {
+    animation: afFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+  }
+  .rbz-hero-slide.active .rbz-hero-media img {
+    animation: afFadeScale 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both,
+               afFloatSlow 5.2s ease-in-out 0.9s infinite;
+  }
+
+  /* Side cards entrance */
+  .rbz-hero-side .rbz-side-card:nth-child(1) {
+    animation: afFadeScale 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+  }
+  .rbz-hero-side .rbz-side-card:nth-child(2) {
+    animation: afFadeScale 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+  }
+
+  /* Scroll-triggered Reveal */
+  .af-reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+  .af-reveal.af-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .af-reveal-scale {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .af-reveal-scale.af-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  /* Premium Interactive Hover Polish */
+  .rbz-btn-primary,
+  .rbz-btn-secondary {
+    position: relative;
+    overflow: hidden;
+  }
+  .rbz-btn-primary::after,
+  .rbz-btn-secondary::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -110%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+    transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+  .rbz-btn-primary:hover::after,
+  .rbz-btn-secondary:hover::after {
+    left: 130%;
+  }
+
+  /* Subtle Shadows + Unified Left-to-Right Emerald Sweep Line */
+  .rbz-product-card,
+  .rbz-cat-card,
+  .rbz-side-card,
+  .rbz-promo-banner,
+  .rbz-review-card,
+  .adm-kpi {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.26s ease,
+                border-color 0.22s ease;
+  }
+  .rbz-product-card::after,
+  .rbz-cat-card::after,
+  .rbz-side-card::after,
+  .rbz-review-card::after,
+  .adm-kpi::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2.5px;
+    background: linear-gradient(90deg, var(--brand, #0B6E4F), var(--accent, #10B981));
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+    z-index: 3;
+  }
+  .rbz-product-card:hover::after,
+  .rbz-cat-card:hover::after,
+  .rbz-side-card:hover::after,
+  .rbz-review-card:hover::after,
+  .adm-kpi:hover::after {
+    transform: scaleX(1);
+  }
+
+  .rbz-product-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(17, 24, 21, 0.05);
+    border-color: #B4E2CD;
+  }
+  .rbz-product-card:hover .rbz-product-thumb img {
+    transform: scale(1.05);
+  }
+  .rbz-product-card:hover .rbz-add-cart-btn:not(:disabled) {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
+    box-shadow: none;
+  }
+
+  .rbz-wish-btn:hover { transform: scale(1.08); }
+
+  .rbz-cat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(17, 24, 21, 0.045);
+    border-color: #B4E2CD;
+  }
+  .rbz-cat-card:hover .rbz-cat-img img { transform: scale(1.07); }
+  .rbz-cat-img img { transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+
+  .rbz-side-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(17, 24, 21, 0.05);
+    border-color: #B4E2CD;
+  }
+  .rbz-side-card:hover .rbz-side-link { gap: 9px; }
+
+  .rbz-promo-banner:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(6, 56, 41, 0.09);
+  }
+
+  .rbz-review-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(17, 24, 21, 0.045);
+    border-color: #B4E2CD;
+  }
+
+  .rbz-action-btn:hover { transform: translateY(-1px); }
+
+  /* Admin KPI & Row Entrance */
+  .adm-kpi {
+    animation: afFadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .adm-kpi:nth-child(2) { animation-delay: 0.06s; }
+  .adm-kpi:nth-child(3) { animation-delay: 0.12s; }
+  .adm-kpi:nth-child(4) { animation-delay: 0.18s; }
+  .adm-kpi:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(17, 24, 21, 0.045);
+    border-color: #B4E2CD;
+  }
+  .adm-panel {
+    animation: afFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+  }
+  .adm-login-card {
+    animation: afFadeScale 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .adm-nav-btn:hover {
+    transform: translateX(3px);
+  }
+}

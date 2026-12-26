@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Details — Algofort</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg?v=3" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="/assets/fonts/google-fonts-0.css" />
+  <link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css" />
+  <link rel="stylesheet" href="/assets/css/store.css" />
+</head>
+<body>
+  <div id="rbz-header-root"></div>
+
+  <div class="rbz-breadcrumb">
+    <div class="rbz-container rbz-breadcrumb-inner">
+      <h1 id="rbz-prod-crumb-title">Product Details</h1>
+      <div class="rbz-crumb-trail">
+        <a href="/">Home</a>
+        <i class="fas fa-chevron-right" style="font-size:10px;"></i>
+        <a href="/shop">Shop</a>
+        <i class="fas fa-chevron-right" style="font-size:10px;"></i>
+        <span id="rbz-prod-crumb-cat">Accessory</span>
+      </div>
+    </div>
+  </div>
+
+  <main class="rbz-container" id="rbz-prod-main">
+    <div style="text-align:center;padding:60px;color:#6B7F76;"><i class="fas fa-spinner fa-spin"></i> Loading product details...</div>
+  </main>
+
+  <section class="rbz-section" style="background:#F4F7F5;" id="rbz-related-wrap" hidden>
+    <div class="rbz-container">
+      <div class="rbz-section-head">
+        <div>
+          <h2>Related Accessories</h2>
+          <p>More gear from the same category.</p>
+        </div>
+      </div>
+      <div class="rbz-product-grid" id="rbz-related-grid"></div>
+    </div>
+  </section>
+
+  <div id="rbz-footer-root"></div>
+
+  <script src="/assets/js/api.js"></script>
+  <script>
+    (async function () {
+      await RBZ.mountLayout('shop');
+      const main = document.getElementById('rbz-prod-main');
+      const params = new URLSearchParams(window.location.search);
+      const pathMatch = window.location.pathname.match(/^\/product\/([^/]+)/);
+      const key = pathMatch ? decodeURIComponent(pathMatch[1]) : (params.get('id') || params.get('slug') || '');
+
+      if (!key) {
+        main.innerHTML = `<div class="rbz-empty"><i class="fas fa-box-open"></i><h3>Product not found</h3><a href="/shop" class="rbz-btn rbz-btn-primary">Back to Shop</a></div>`;
+        return;
+      }
+
+      try {
+        const { product: p, related } = await RBZ.api(`/api/products/${encodeURIComponent(key)}`);
+        document.title = `${p.name} — Algofort`;
+        document.getElementById('rbz-prod-crumb-title').textContent = p.name;
+        document.getElementById('rbz-prod-crumb-cat').textContent = p.categoryName;
+
+        const gallery = Array.isArray(p.gallery) && p.gallery.length ? p.gallery : [p.image];
+        const variants = Array.isArray(p.variants) && p.variants.length ? p.variants : ['Standard'];
+        let selectedVariant = variants[0];
+        const hasSale = p.salePrice > 0 && p.salePrice < p.price;
+        const eff = hasSale ? p.salePrice : p.price;
+        const out = Number(p.stock) <= 0;
+        const specsRows = Object.entries(p.specs || {})
+          .map(([k, v]) => `<tr><td>${RBZ.escapeHtml(k)}</td><td>${RBZ.escapeHtml(v)}</td></tr>`)
+          .join('');
+
+        main.innerHTML = `
+          <div class="rbz-detail-grid">
+            <div>
+              <div class="rbz-gallery-main">
+                <img id="rbz-main-img" src="${RBZ.escapeHtml(gallery[0])}" alt="${RBZ.escapeHtml(p.name)}" />
+              </div>
+              <div class="rbz-gallery-thumbs">
+                ${gallery.map((img, i) => `
+                  <button type="button" class="rbz-thumb-btn ${i === 0 ? 'active' : ''}" data-img="${RBZ.escapeHtml(img)}">
+                    <img src="${RBZ.escapeHtml(img)}" alt="Thumbnail ${i + 1}" />
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="rbz-detail-info">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="rbz-badge">${RBZ.escapeHtml(p.brand)}</span>
+                ${p.badge ? `<span class="rbz-badge hot">${RBZ.escapeHtml(p.badge)}</span>` : ''}
+                ${p.discountPercent > 0 ? `<span class="rbz-badge sale">Save ${p.discountPercent}%</span>` : ''}
+                <span style="font-size:12.5px;color:#6B7F76;margin-left:auto;">SKU: ${RBZ.escapeHtml(p.sku)}</span>
+              </div>
+
+              <h1>${RBZ.escapeHtml(p.name)}</h1>
+
+              <div class="rbz-rating-row" style="font-size:14px;">
+                <span class="rbz-stars" style="font-size:15px;">★★★★★</span>
+                <strong>${Number(p.rating || 4.8).toFixed(1)}</strong>
+                <span>(${Number(p.reviewsCount || 0)} customer reviews)</span>
+                <span class="rbz-stock-pill ${out ? 'out' : p.stock <= 8 ? 'low' : ''}" style="font-size:13px;">
+                  ${out ? 'Out of Stock' : p.stock <= 8 ? `Only ${p.stock} left in stock` : `${p.stock} in stock`}
+                </span>
+              </div>
+
+              <div class="rbz-detail-price">
+                <span class="now">${RBZ.formatPrice(eff)}</span>
+                ${hasSale ? `<span class="old">${RBZ.formatPrice(p.price)}</span>` : ''}
+              </div>
+
+              <p style="font-size:15px;color:#3E524A;margin:0 0 18px;">${RBZ.escapeHtml(p.description || 'High quality mobile accessory with replacement warranty.')}</p>
+
+              <div style="margin-bottom:18px;">
+                <strong style="font-size:13px;text-transform:uppercase;color:#0F1F18;">Select Option / Variant:</strong>
+                <div class="rbz-variant-list" id="rbz-variants">
+                  ${variants.map((v, i) => `<button type="button" class="rbz-variant-btn ${i === 0 ? 'active' : ''}" data-variant="${RBZ.escapeHtml(v)}">${RBZ.escapeHtml(v)}</button>`).join('')}
+                </div>
+              </div>
+
+              <div class="rbz-qty-row">
+                <div class="rbz-qty-box">
+                  <button type="button" id="rbz-qty-minus">-</button>
+                  <input type="number" id="rbz-qty-val" value="1" min="1" max="${Math.max(1, p.stock)}" />
+                  <button type="button" id="rbz-qty-plus">+</button>
+                </div>
+                <button type="button" class="rbz-btn rbz-btn-primary" id="rbz-btn-add" style="flex:1;min-width:180px;" ${out ? 'disabled' : ''}>
+                  <i class="fas fa-shopping-bag"></i> ${out ? 'Out of Stock' : 'Add to Cart'}
+                </button>
+                <button type="button" class="rbz-btn rbz-btn-secondary" id="rbz-btn-buy" ${out ? 'disabled' : ''}>
+                  Buy Now
+                </button>
+                <button type="button" class="rbz-btn rbz-btn-outline" id="rbz-btn-wish" title="Wishlist">
+                  <i class="${RBZ.isWishlisted(p.id) ? 'fas' : 'far'} fa-heart"></i>
+                </button>
+              </div>
+
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px;background:#F4F7F5;border:1px solid #E1EAE5;border-radius:10px;font-size:13px;">
+                <div><i class="fas fa-truck" style="color:#0B6E4F;width:18px;"></i> Fast 24-72h Nationwide Delivery</div>
+                <div><i class="fas fa-money-bill-wave" style="color:#10B981;width:18px;"></i> Cash on Delivery Available</div>
+                <div><i class="fas fa-sync-alt" style="color:#E11D48;width:18px;"></i> 7-Day Easy Replacement</div>
+                <div><i class="fas fa-shield-alt" style="color:#0B6E4F;width:18px;"></i> Checked &amp; Quality Assured</div>
+              </div>
+            </div>
+          </div>
+
+          ${specsRows ? `
+            <div class="rbz-card" style="margin-bottom:40px;">
+              <h3 style="margin:0 0 10px;font-size:19px;color:#0F1F18;">Technical Specifications</h3>
+              <table class="rbz-specs-table">${specsRows}</table>
+            </div>
+          ` : ''}
+        `;
+
+        // Gallery switching
+        main.querySelectorAll('.rbz-thumb-btn').forEach((btn) => {
+          btn.onclick = () => {
+            main.querySelectorAll('.rbz-thumb-btn').forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById('rbz-main-img').src = btn.getAttribute('data-img');
+          };
+        });
+
+        // Variant switching
+        main.querySelectorAll('.rbz-variant-btn').forEach((btn) => {
+          btn.onclick = () => {
+            main.querySelectorAll('.rbz-variant-btn').forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            selectedVariant = btn.getAttribute('data-variant');
+          };
+        });
+
+        // Qty controls
+        const qtyInput = document.getElementById('rbz-qty-val');
+        document.getElementById('rbz-qty-minus').onclick = () => { qtyInput.value = Math.max(1, Number(qtyInput.value) - 1); };
+        document.getElementById('rbz-qty-plus').onclick = () => { qtyInput.value = Math.min(Math.max(1, p.stock), Number(qtyInput.value) + 1); };
+
+        // Cart / Buy / Wishlist
+        document.getElementById('rbz-btn-add')?.addEventListener('click', () => {
+          RBZ.addToCart(p, Number(qtyInput.value || 1), selectedVariant);
+          RBZ.openCartDrawer();
+        });
+        document.getElementById('rbz-btn-buy')?.addEventListener('click', () => {
+          RBZ.addToCart(p, Number(qtyInput.value || 1), selectedVariant);
+          window.location.href = '/checkout';
+        });
+        document.getElementById('rbz-btn-wish')?.addEventListener('click', (e) => {
+          const active = RBZ.toggleWishlist(p);
+          e.currentTarget.querySelector('i').className = `${active ? 'fas' : 'far'} fa-heart`;
+        });
+
+        if (related && related.length) {
+          document.getElementById('rbz-related-wrap').hidden = false;
+          const rGrid = document.getElementById('rbz-related-grid');
+          rGrid.innerHTML = related.map((r) => RBZ.productCardHTML(r)).join('');
+          RBZ.bindProductGridEvents(rGrid, related);
+        }
+      } catch {
+        main.innerHTML = `<div class="rbz-empty"><i class="fas fa-box-open"></i><h3>Product not found</h3><p>It may have been removed or hidden by the store admin.</p><a href="/shop" class="rbz-btn rbz-btn-primary">Browse All Accessories</a></div>`;
+      }
+    })();
+  </script>
+</body>
+</html>
