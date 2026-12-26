@@ -598,10 +598,10 @@ button, input, select, textarea { font-family: var(--fontBody); }
   border-color: var(--border);
 }
 .rbz-trust-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: var(--surfaceMint);
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: transparent;
   border: none;
   color: var(--brand);
   display: inline-flex;
@@ -609,8 +609,17 @@ button, input, select, textarea { font-family: var(--fontBody); }
   justify-content: center;
   flex-shrink: 0;
 }
+.rbz-trust-icon .rbz-ic {
+  width: 32px;
+  height: 32px;
+  stroke-width: 1.6;
+}
+.rbz-trust-icon .rbz-ic .duotone {
+  fill: none;
+  fill-opacity: 0;
+}
 .rbz-trust-item:hover .rbz-trust-icon {
-  background: var(--surfaceMint);
+  background: transparent;
   color: var(--brand);
   transform: none;
 }
