@@ -863,31 +863,32 @@ button, input, select, textarea { font-family: var(--fontBody); }
 }
 .rbz-brand-card {
   flex-shrink: 0;
-  width: 196px;
-  height: 76px;
+  width: 210px;
+  height: 86px;
   background: var(--bgSubtle);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 14px 20px;
+  padding: 10px 22px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--fontDisplay);
-  font-size: 17px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: #4D6057;
-  transition: border-color 0.22s ease, background-color 0.22s ease, color 0.22s ease;
+  overflow: hidden;
+  transition: border-color 0.22s ease, background-color 0.22s ease;
 }
 .rbz-brand-card img {
-  height: 28px;
+  height: 36px;
   width: auto;
-  max-width: 118px;
+  max-width: 140px;
   object-fit: contain;
-  opacity: 0.68;
+  opacity: 0.72;
   transition: opacity 0.22s ease, transform 0.22s ease;
 }
-.rbz-brand-card img.wide { height: 22px; max-width: 132px; }
+.rbz-brand-card img.wide {
+  width: 122px;
+  height: 122px;
+  max-width: none;
+  max-height: none;
+}
 .rbz-brand-card:hover img { opacity: 1; transform: scale(1.06); }
 .rbz-brand-card:hover {
   border-color: var(--brand);
