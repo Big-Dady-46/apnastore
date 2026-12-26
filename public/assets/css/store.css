@@ -625,16 +625,16 @@ button, input, select, textarea { font-family: var(--fontBody); }
   .rbz-trust-item { border-right: none; padding: 6px 0; }
 }
 
-/* ---------- Centered Editorial Section Headings ---------- */
-.rbz-section { padding: 52px 0; }
+/* ---------- Clean Editorial Section Headings (No Underline Bar) ---------- */
+.rbz-section { padding: 56px 0; }
 .rbz-section-head {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
   justify-content: center;
-  gap: 14px;
-  margin-bottom: 34px;
+  gap: 16px;
+  margin-bottom: 38px;
 }
 .rbz-section-head > div:first-child {
   display: flex;
@@ -643,31 +643,27 @@ button, input, select, textarea { font-family: var(--fontBody); }
 }
 .rbz-section-head h2 {
   margin: 0;
-  font-size: clamp(28px, 3vw, 38px);
+  font-size: clamp(30px, 3.2vw, 42px);
   font-weight: 600;
   color: var(--ink);
-  letter-spacing: -0.025em;
-  position: relative;
-  padding-bottom: 14px;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  padding-bottom: 0;
+  background: linear-gradient(120deg, #06281E 0%, #0B6E4F 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 .rbz-section-head h2::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 44px;
-  height: 3px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--brand), var(--accent));
+  content: none;
 }
 .rbz-section-head p {
-  margin: 10px 0 0;
-  font-size: 14px;
+  margin: 12px 0 0;
+  font-size: clamp(15px, 1.25vw, 17px);
   font-weight: 400;
-  color: var(--inkMuted);
-  max-width: 540px;
-  line-height: 1.6;
+  color: var(--inkBody);
+  max-width: 720px;
+  line-height: 1.65;
 }
 .rbz-view-all {
   font-size: 13px;

@@ -94,7 +94,7 @@
     left: 130%;
   }
 
-  /* Subtle Shadows + Unified Left-to-Right Emerald Sweep Line */
+  /* Clean Subtle Hover Lift (No bottom slide lines) */
   .rbz-product-card,
   .rbz-cat-card,
   .rbz-side-card,
@@ -106,31 +106,6 @@
     transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
                 box-shadow 0.26s ease,
                 border-color 0.22s ease;
-  }
-  .rbz-product-card::after,
-  .rbz-cat-card::after,
-  .rbz-side-card::after,
-  .rbz-review-card::after,
-  .adm-kpi::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 100%;
-    height: 2.5px;
-    background: linear-gradient(90deg, var(--brand, #0B6E4F), var(--accent, #10B981));
-    transform: scaleX(0);
-    transform-origin: left center;
-    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-    pointer-events: none;
-    z-index: 3;
-  }
-  .rbz-product-card:hover::after,
-  .rbz-cat-card:hover::after,
-  .rbz-side-card:hover::after,
-  .rbz-review-card:hover::after,
-  .adm-kpi:hover::after {
-    transform: scaleX(1);
   }
 
   .rbz-product-card:hover {
