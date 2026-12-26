@@ -259,6 +259,38 @@ function enrichProduct(product, catMap) {
 async function handleAPI(req, res, urlObj) {
   const pathname = urlObj.pathname;
   const method = req.method.toUpperCase();
+
+  // Safe diagnostic endpoint (reveals zero secrets)
+  if (method === 'GET' && pathname === '/api/health') {
+    const hasUrl = Boolean(process.env.SUPABASE_URL);
+    const rawKey = String(process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY || '').trim();
+    const hasKey = Boolean(rawKey);
+    const keyType = !hasKey ? 'none' : (rawKey.startsWith('sb_secret_') ? 'sb_secret' : (rawKey.startsWith('sb_publishable_') ? 'sb_publishable' : 'jwt_or_other'));
+    let supabaseStatus = 'not-configured';
+    let supabaseError = null;
+    let rowCount = null;
+    if (supabase.isConfigured()) {
+      try {
+        const remote = await supabase.fetchStoreState();
+        supabaseStatus = remote ? 'connected-seeded' : 'connected-empty';
+        rowCount = remote ? 1 : 0;
+      } catch (err) {
+        supabaseStatus = 'error';
+        supabaseError = err.message;
+      }
+    }
+    return sendJSON(res, 200, {
+      ok: true,
+      mode: supabase.isConfigured() ? 'supabase' : 'local-fallback',
+      hasUrl,
+      hasKey,
+      keyType,
+      supabaseStatus,
+      rowCount,
+      supabaseError
+    });
+  }
+
   const db = await ensureDB();
 
   // ---------------- PUBLIC BOOTSTRAP ----------------
