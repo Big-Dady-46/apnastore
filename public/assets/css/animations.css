@@ -110,7 +110,7 @@
 
   .rbz-product-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 6px 16px rgba(17, 24, 21, 0.05);
+    box-shadow: 0 4px 12px rgba(17, 24, 21, 0.04);
     border-color: #B4E2CD;
   }
   .rbz-product-card:hover .rbz-product-thumb img {
@@ -127,27 +127,27 @@
 
   .rbz-cat-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 6px 14px rgba(17, 24, 21, 0.045);
+    box-shadow: none;
     border-color: #B4E2CD;
   }
   .rbz-cat-card:hover .rbz-cat-img img { transform: scale(1.07); }
   .rbz-cat-img img { transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
 
   .rbz-side-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 6px 16px rgba(17, 24, 21, 0.05);
+    transform: translateY(-2px);
+    box-shadow: none;
     border-color: #B4E2CD;
   }
   .rbz-side-card:hover .rbz-side-link { gap: 9px; }
 
   .rbz-promo-banner:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(6, 56, 41, 0.09);
+    transform: translateY(-2px);
+    box-shadow: none;
   }
 
   .rbz-review-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 6px 14px rgba(17, 24, 21, 0.045);
+    transform: translateY(-2px);
+    box-shadow: none;
     border-color: #B4E2CD;
   }
 
@@ -162,7 +162,7 @@
   .adm-kpi:nth-child(4) { animation-delay: 0.18s; }
   .adm-kpi:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 14px rgba(17, 24, 21, 0.045);
+    box-shadow: 0 3px 10px rgba(17, 24, 21, 0.035);
     border-color: #B4E2CD;
   }
   .adm-panel {

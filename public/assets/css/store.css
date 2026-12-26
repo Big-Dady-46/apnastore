@@ -336,7 +336,7 @@ button, input, select, textarea { font-family: var(--fontBody); }
   max-width: 150px;
 }
 .rbz-search-form select:hover { color: var(--brand); }
-.rbz-search-form button {
+.rbz-search-form > button[type="submit"] {
   background: var(--brand);
   color: #fff;
   border: none;
@@ -350,13 +350,13 @@ button, input, select, textarea { font-family: var(--fontBody); }
   justify-content: center;
   flex-shrink: 0;
   transition: var(--transition);
-  box-shadow: 0 2px 8px rgba(11, 110, 79, 0.22);
+  box-shadow: none;
 }
-.rbz-search-form button:hover {
+.rbz-search-form > button[type="submit"]:hover {
   background: var(--brandHover);
   transform: scale(1.04);
 }
-.rbz-search-form button .rbz-ic { width: 16px; height: 16px; }
+.rbz-search-form > button[type="submit"] .rbz-ic { width: 16px; height: 16px; }
 
 .rbz-search-results {
   position: absolute;
@@ -1330,19 +1330,22 @@ select.rbz-input,
 
 .af-select-menu {
   position: absolute;
-  top: calc(100% + 6px);
+  top: calc(100% + 8px);
   left: 0;
   min-width: 100%;
   width: max-content;
   max-width: 280px;
-  max-height: 270px;
+  max-height: 290px;
   overflow-y: auto;
   background: #FFFFFF;
   border: 1px solid var(--border);
   border-radius: 12px;
-  padding: 5px;
-  box-shadow: 0 12px 28px rgba(17, 24, 21, 0.1);
-  z-index: 1600;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  box-shadow: 0 8px 20px rgba(17, 24, 21, 0.08);
+  z-index: 2000;
   opacity: 0;
   visibility: hidden;
   transform: translateY(-6px) scale(0.98);
