@@ -1577,3 +1577,74 @@ select.rbz-input,
   .rbz-product-title { font-size: 15.5px; }
   .rbz-price-now { font-size: 19px; }
 }
+
+
+/* ---------- Mobile Polish (<= 768px & <= 640px) ---------- */
+@media (max-width: 768px) {
+  /* Topbar: crisp stacked centered layout */
+  .rbz-topbar-inner {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+    padding-top: 9px;
+    padding-bottom: 9px;
+  }
+  .rbz-topbar-msg {
+    flex-direction: column;
+    align-items: center;
+    flex: none;
+    gap: 5px;
+    font-size: 11.5px;
+    line-height: 1.4;
+  }
+  .rbz-topbar-links {
+    gap: 16px;
+    font-size: 11.5px;
+  }
+
+  /* Header: Row 1 = Logo + Icons | Row 2 = Full-width Search Bar */
+  .rbz-header-main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 8px;
+    padding: 12px 0;
+  }
+  .rbz-logo { order: 1; }
+  .rbz-logo img { height: 22px; }
+  .rbz-header-actions { order: 2; gap: 4px; }
+  .rbz-action-btn { padding: 7px 9px; }
+  .rbz-action-label { display: none; }
+  .rbz-search-wrap {
+    order: 3;
+    flex: 1 1 100%;
+    max-width: 100%;
+    width: 100%;
+  }
+  .rbz-search-form { height: 42px; }
+  .af-select-search { display: none; }
+
+  /* Navbar: Full-width clean scrollable menu without phone crowding */
+  .rbz-nav-support { display: none; }
+  .rbz-nav-links { width: 100%; padding: 4px 0; }
+  .rbz-nav-links a { font-size: 12.5px; padding: 6px 11px; }
+
+  /* Trust Strip: Clean compact 2x2 grid with cross dividers */
+  .rbz-trust-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 0 !important;
+    padding: 8px 0 !important;
+  }
+  .rbz-trust-item {
+    padding: 16px 10px !important;
+    border-right: 1px solid var(--border) !important;
+    border-bottom: 1px solid var(--border) !important;
+  }
+  .rbz-trust-item:nth-child(2n) { border-right: none !important; }
+  .rbz-trust-item:nth-child(3),
+  .rbz-trust-item:nth-child(4) { border-bottom: none !important; }
+  .rbz-trust-item strong { font-size: 12.5px; }
+  .rbz-trust-item span { font-size: 11px; }
+}
