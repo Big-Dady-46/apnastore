@@ -9,10 +9,13 @@ const {
   UPLOADS_DIR,
   loadDB,
   saveDB,
+  ensureDB,
+  persistDB,
   slugify,
   hashPassword,
   verifyPassword
 } = require('./lib/db');
+const supabase = require('./lib/supabase');
 
 const PORT = Number(process.env.PORT || 3000);
 const ROOT_DIR = __dirname;
@@ -256,7 +259,7 @@ function enrichProduct(product, catMap) {
 async function handleAPI(req, res, urlObj) {
   const pathname = urlObj.pathname;
   const method = req.method.toUpperCase();
-  const db = loadDB();
+  const db = await ensureDB();
 
   // ---------------- PUBLIC BOOTSTRAP ----------------
   if (method === 'GET' && pathname === '/api/bootstrap') {
@@ -457,7 +460,7 @@ async function handleAPI(req, res, urlObj) {
       updatedAt: now
     };
     db.orders.unshift(order);
-    saveDB(db);
+    await persistDB(db);
 
     return sendJSON(res, 201, {
       ok: true,
@@ -616,6 +619,10 @@ async function handleAPI(req, res, urlObj) {
       if (buffer.length > 8 * 1024 * 1024) {
         return sendError(res, 400, 'Image file must be under 8 MB.');
       }
+      if (supabase.isConfigured()) {
+        const publicUrl = await supabase.uploadImageToStorage(filename, buffer, mime);
+        return sendJSON(res, 201, { ok: true, url: publicUrl, filename });
+      }
       fs.writeFileSync(path.join(UPLOADS_DIR, filename), buffer);
       return sendJSON(res, 201, { ok: true, url: `/uploads/${filename}`, filename });
     }
@@ -684,7 +691,7 @@ async function handleAPI(req, res, urlObj) {
         updatedAt: now
       };
       db.products.unshift(newProduct);
-      saveDB(db);
+      await persistDB(db);
       return sendJSON(res, 201, { ok: true, product: enrichProduct(newProduct, getCategoryMap(db)) });
     }
 
@@ -727,13 +734,13 @@ async function handleAPI(req, res, urlObj) {
           specs: body.specs && typeof body.specs === 'object' ? body.specs : existing.specs,
           updatedAt: new Date().toISOString()
         };
-        saveDB(db);
+        await persistDB(db);
         return sendJSON(res, 200, { ok: true, product: enrichProduct(db.products[idx], getCategoryMap(db)) });
       }
 
       if (method === 'DELETE') {
         const [removed] = db.products.splice(idx, 1);
-        saveDB(db);
+        await persistDB(db);
         return sendJSON(res, 200, { ok: true, deletedId: removed.id });
       }
     }
@@ -748,7 +755,7 @@ async function handleAPI(req, res, urlObj) {
       if (['active', 'featured', 'trending'].includes(field)) {
         prod[field] = body.value !== undefined ? Boolean(body.value) : !prod[field];
         prod.updatedAt = new Date().toISOString();
-        saveDB(db);
+        await persistDB(db);
       }
       return sendJSON(res, 200, { ok: true, product: enrichProduct(prod, getCategoryMap(db)) });
     }
@@ -783,7 +790,7 @@ async function handleAPI(req, res, urlObj) {
         sortOrder: Number(body.sortOrder || db.categories.length + 1)
       };
       db.categories.push(cat);
-      saveDB(db);
+      await persistDB(db);
       return sendJSON(res, 201, { ok: true, category: cat });
     }
 
@@ -804,12 +811,12 @@ async function handleAPI(req, res, urlObj) {
           active: body.active !== undefined ? Boolean(body.active) : existing.active,
           sortOrder: body.sortOrder !== undefined ? Number(body.sortOrder) : existing.sortOrder
         };
-        saveDB(db);
+        await persistDB(db);
         return sendJSON(res, 200, { ok: true, category: db.categories[idx] });
       }
       if (method === 'DELETE') {
         const [removed] = db.categories.splice(idx, 1);
-        saveDB(db);
+        await persistDB(db);
         return sendJSON(res, 200, { ok: true, deletedId: removed.id });
       }
     }
@@ -852,12 +859,12 @@ async function handleAPI(req, res, urlObj) {
         if (body.paymentStatus !== undefined) existing.paymentStatus = String(body.paymentStatus);
         if (body.adminNote !== undefined) existing.adminNote = String(body.adminNote);
         existing.updatedAt = new Date().toISOString();
-        saveDB(db);
+        await persistDB(db);
         return sendJSON(res, 200, { ok: true, order: existing });
       }
       if (method === 'DELETE') {
         const [removed] = db.orders.splice(idx, 1);
-        saveDB(db);
+        await persistDB(db);
         return sendJSON(res, 200, { ok: true, deletedId: removed.id });
       }
     }
@@ -882,7 +889,7 @@ async function handleAPI(req, res, urlObj) {
         freeShippingThreshold: body.freeShippingThreshold !== undefined ? Math.max(0, Number(body.freeShippingThreshold)) : db.settings.freeShippingThreshold,
         flatShippingFee: body.flatShippingFee !== undefined ? Math.max(0, Number(body.flatShippingFee)) : db.settings.flatShippingFee
       };
-      saveDB(db);
+      await persistDB(db);
       return sendJSON(res, 200, { ok: true, settings: db.settings });
     }
 
@@ -897,7 +904,7 @@ async function handleAPI(req, res, urlObj) {
         return sendError(res, 400, 'New password must be at least 6 characters.');
       }
       db.admin.passwordHash = hashPassword(newPassword);
-      saveDB(db);
+      await persistDB(db);
       return sendJSON(res, 200, { ok: true, message: 'Admin password updated successfully.' });
     }
   }
