@@ -7,8 +7,8 @@
 :root {
   --fontDisplay: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --fontBody: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --transition: all 0.2s var(--ease);
+  --ease: ease;
+  --transition: all 0.5s ease;
 
   --bg: #FFFFFF;
   --bgMuted: #F5F7F6;
@@ -1710,4 +1710,21 @@ select.rbz-input,
   border-radius: 999px;
   background: linear-gradient(90deg, var(--brand), var(--accent));
   transition: width 0.35s var(--ease);
+}
+
+
+/* ---------- Unified 0.5s Site-Wide Transition ---------- */
+a, button, input, select, textarea,
+.rbz-btn, .rbz-product-card, .rbz-product-thumb img,
+.rbz-cat-card, .rbz-cat-img img, .rbz-side-card, .rbz-side-card img,
+.rbz-promo-banner, .rbz-promo-banner img, .rbz-review-card,
+.rbz-brand-card, .rbz-brand-card img, .rbz-social-pill,
+.rbz-wish-btn, .rbz-add-cart-btn, .rbz-tab-btn, .rbz-action-btn,
+.rbz-nav-links a, .rbz-view-all, .rbz-hero-dot,
+.af-select-trigger, .af-select-menu, .af-select-option, .af-select-chev,
+.rbz-mini-item, .rbz-mini-qty button, .rbz-mini-del,
+.adm-kpi, .adm-nav-btn, .adm-icon-btn, .adm-slider, .adm-slider::before,
+.rbz-drawer, .rbz-ship-fill {
+  transition-duration: 0.5s !important;
+  transition-timing-function: ease !important;
 }
