@@ -21,9 +21,30 @@ const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
 // Initialize database immediately
 loadDB();
 
-// In-memory admin sessions (token -> { username, name, createdAt })
-const sessions = new Map();
+// Stateless HMAC-signed admin tokens (works reliably on Vercel serverless & local)
+const TOKEN_SECRET = process.env.ADMIN_SECRET || 'algofort-store-secret-key-v1';
 const SESSION_TTL_MS = 1000 * 60 * 60 * 24 * 7; // 7 days
+
+function signToken(payloadObj) {
+  const payload = Buffer.from(JSON.stringify(payloadObj)).toString('base64url');
+  const sig = crypto.createHmac('sha256', TOKEN_SECRET).update(payload).digest('base64url');
+  return `${payload}.${sig}`;
+}
+
+function verifyToken(token) {
+  if (!token || !token.includes('.')) return null;
+  const [payload, sig] = token.split('.');
+  const expected = crypto.createHmac('sha256', TOKEN_SECRET).update(payload).digest('base64url');
+  if (sig.length !== expected.length) return null;
+  if (!crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expected))) return null;
+  try {
+    const obj = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'));
+    if (!obj || !obj.createdAt || Date.now() - obj.createdAt > SESSION_TTL_MS) return null;
+    return obj;
+  } catch {
+    return null;
+  }
+}
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -83,12 +104,8 @@ function getAuthSession(req) {
     token = cookies.rbz_admin_token || '';
   }
   if (!token) return null;
-  const session = sessions.get(token);
+  const session = verifyToken(token);
   if (!session) return null;
-  if (Date.now() - session.createdAt > SESSION_TTL_MS) {
-    sessions.delete(token);
-    return null;
-  }
   return { token, ...session };
 }
 
@@ -499,8 +516,7 @@ async function handleAPI(req, res, urlObj) {
     if (username !== db.admin.username || !verifyPassword(password, db.admin.passwordHash)) {
       return sendError(res, 401, 'Invalid username or password.');
     }
-    const token = crypto.randomBytes(24).toString('hex');
-    sessions.set(token, {
+    const token = signToken({
       username: db.admin.username,
       name: db.admin.name || 'Store Admin',
       createdAt: Date.now()
@@ -514,8 +530,6 @@ async function handleAPI(req, res, urlObj) {
   }
 
   if (method === 'POST' && pathname === '/api/admin/logout') {
-    const session = getAuthSession(req);
-    if (session) sessions.delete(session.token);
     return sendJSON(
       res,
       200,
@@ -891,7 +905,7 @@ async function handleAPI(req, res, urlObj) {
   return sendError(res, 404, `API endpoint not found: ${pathname}`);
 }
 
-const server = http.createServer(async (req, res) => {
+async function requestHandler(req, res) {
   try {
     const urlObj = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
     const pathname = decodeURIComponent(urlObj.pathname);
@@ -961,14 +975,19 @@ const server = http.createServer(async (req, res) => {
       sendError(res, 500, err.message || 'Internal server error');
     }
   }
-});
+}
 
-server.listen(PORT, () => {
-  console.log(`\n================================================`);
-  console.log(`  Algofort Mobile Accessories Store is LIVE!`);
-  console.log(`  Storefront : http://localhost:${PORT}/`);
-  console.log(`  Shop Page  : http://localhost:${PORT}/shop`);
-  console.log(`  Admin Panel: http://localhost:${PORT}/admin`);
-  console.log(`  Default Login: admin / admin123`);
-  console.log(`================================================\n`);
-});
+module.exports = requestHandler;
+
+if (require.main === module) {
+  const server = http.createServer(requestHandler);
+  server.listen(PORT, () => {
+    console.log(`\n================================================`);
+    console.log(`  Algofort Mobile Accessories Store is LIVE!`);
+    console.log(`  Storefront : http://localhost:${PORT}/`);
+    console.log(`  Shop Page  : http://localhost:${PORT}/shop`);
+    console.log(`  Admin Panel: http://localhost:${PORT}/admin`);
+    console.log(`  Default Login: admin / admin123`);
+    console.log(`================================================\n`);
+  });
+}
