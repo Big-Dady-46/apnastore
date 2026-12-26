@@ -609,4 +609,11 @@
     ms.defer = true;
     document.head.appendChild(ms);
   }
+  // Auto-load custom emerald dropdown menus replacing native OS <select>
+  if (!document.querySelector('script[src="/assets/js/select.js"]')) {
+    const ss = document.createElement('script');
+    ss.src = '/assets/js/select.js';
+    ss.defer = true;
+    document.head.appendChild(ss);
+  }
 })();
