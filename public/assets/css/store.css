@@ -652,20 +652,20 @@ button, input, select, textarea { font-family: var(--fontBody); }
 }
 .af-eyebrow {
   display: inline-block;
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--brand);
+  letter-spacing: 0.12em;
+  color: var(--inkMuted);
   background: transparent;
   border: none;
   padding: 0;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 .af-eyebrow::before { content: none; }
 .rbz-section-head h2 {
   margin: 0;
-  font-size: clamp(28px, 2.8vw, 38px);
+  font-size: clamp(28px, 2.7vw, 36px);
   font-weight: 600;
   color: var(--ink);
   letter-spacing: -0.02em;
@@ -677,11 +677,11 @@ button, input, select, textarea { font-family: var(--fontBody); }
 .rbz-section-head h2::after { content: none; }
 .rbz-section-head p {
   margin: 10px 0 0;
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 400;
   color: var(--inkMuted);
-  max-width: 520px;
-  line-height: 1.55;
+  max-width: 580px;
+  line-height: 1.6;
 }
 .rbz-view-all {
   font-size: 13px;

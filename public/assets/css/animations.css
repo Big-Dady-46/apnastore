@@ -71,27 +71,10 @@
     transform: translateY(0) scale(1);
   }
 
-  /* Premium Interactive Hover Polish */
+  /* Calm natural hover without excessive shimmer */
   .rbz-btn-primary,
   .rbz-btn-secondary {
     position: relative;
-    overflow: hidden;
-  }
-  .rbz-btn-primary::after,
-  .rbz-btn-secondary::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: -110%;
-    width: 60%;
-    height: 100%;
-    background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.28), transparent);
-    transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    pointer-events: none;
-  }
-  .rbz-btn-primary:hover::after,
-  .rbz-btn-secondary:hover::after {
-    left: 130%;
   }
 
   /* Clean Subtle Hover Lift (No bottom slide lines) */
