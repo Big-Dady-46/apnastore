@@ -651,40 +651,29 @@ button, input, select, textarea { font-family: var(--fontBody); }
   align-items: center;
 }
 .af-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 11px;
+  display: inline-block;
+  font-size: 11.5px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.14em;
   color: var(--brand);
-  background: var(--surfaceMint);
-  border: 1px solid #C6F0DA;
-  padding: 5px 13px;
-  border-radius: 999px;
-  margin-bottom: 14px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin-bottom: 8px;
 }
-.af-eyebrow::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-}
+.af-eyebrow::before { content: none; }
 .rbz-section-head h2 {
   margin: 0;
-  font-size: clamp(30px, 3.1vw, 42px);
+  font-size: clamp(28px, 2.8vw, 38px);
   font-weight: 600;
   color: var(--ink);
-  letter-spacing: -0.03em;
-  line-height: 1.12;
+  letter-spacing: -0.02em;
+  line-height: 1.18;
   background: none;
   -webkit-text-fill-color: initial;
 }
-.rbz-section-head h2 .af-dot {
-  color: var(--accent);
-}
+.rbz-section-head h2 .af-dot { display: none; }
 .rbz-section-head h2::after { content: none; }
 .rbz-section-head p {
   margin: 10px 0 0;
