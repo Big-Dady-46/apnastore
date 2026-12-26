@@ -1536,3 +1536,36 @@ select.rbz-input,
   color: #DC2626;
 }
 .rbz-mini-del .rbz-ic { width: 15px; height: 15px; }
+
+
+/* ---------- Large Screen Fluid Scaling (>= 1560px & >= 1800px) ---------- */
+@media (min-width: 1560px) {
+  .rbz-container {
+    max-width: 100%;
+    padding-left: 70px;
+    padding-right: 70px;
+  }
+  .rbz-navbar-inner { min-height: 50px; }
+  .rbz-nav-links a { font-size: 13.5px; padding: 8px 13px; }
+  .rbz-nav-support { font-size: 13px; }
+  .rbz-hero-slider,
+  .rbz-hero-slide.active { min-height: 520px; }
+  .rbz-hero-media img { width: 410px; height: 410px; }
+  .rbz-side-card { padding: 28px 32px; }
+  .rbz-side-card img { width: 168px; height: 168px; }
+  .rbz-promo-banner { min-height: 270px; padding: 40px 44px; }
+  .rbz-promo-banner img { width: 220px; height: 220px; }
+}
+
+@media (min-width: 1850px) {
+  .rbz-hero-slider,
+  .rbz-hero-slide.active { min-height: 580px; }
+  .rbz-hero-content h1, .rbz-hero-content h2 { font-size: 58px; }
+  .rbz-hero-media img { width: 450px; height: 450px; }
+  .rbz-nav-links a { font-size: 14px; padding: 9px 15px; }
+  .rbz-product-grid { gap: 24px; }
+  .rbz-cat-grid { gap: 18px; }
+  .rbz-cat-img { width: 88px; height: 88px; }
+  .rbz-product-title { font-size: 15.5px; }
+  .rbz-price-now { font-size: 19px; }
+}
