@@ -563,16 +563,20 @@
         .map((item) => `
           <div class="rbz-mini-item">
             <img src="${this.escapeHtml(item.image)}" alt="${this.escapeHtml(item.name)}" />
-            <div style="flex:1;min-width:0;">
-              <a href="/product/${encodeURIComponent(item.slug || item.productId)}" style="font-weight:700;font-size:13.5px;color:#0F1F18;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${this.escapeHtml(item.name)}</a>
-              <div style="font-size:12px;color:#6B7F76;">${this.escapeHtml(item.variant)}</div>
-              <div style="display:flex;align-items:center;justify-content:space-between;margin-top:6px;">
-                <span style="font-weight:800;color:#0B6E4F;font-size:13.5px;">${this.formatPrice(item.price)}</span>
-                <div style="display:inline-flex;align-items:center;gap:6px;">
-                  <button type="button" onclick="RBZ.updateCartQty('${this.escapeHtml(item.productId)}','${this.escapeHtml(item.variant)}',${item.qty - 1})" style="width:24px;height:24px;border:1px solid #E1EAE5;background:#fff;border-radius:6px;cursor:pointer;">-</button>
-                  <span style="font-weight:700;font-size:13px;">${item.qty}</span>
-                  <button type="button" onclick="RBZ.updateCartQty('${this.escapeHtml(item.productId)}','${this.escapeHtml(item.variant)}',${item.qty + 1})" style="width:24px;height:24px;border:1px solid #E1EAE5;background:#fff;border-radius:6px;cursor:pointer;">+</button>
-                  <button type="button" onclick="RBZ.removeFromCart('${this.escapeHtml(item.productId)}','${this.escapeHtml(item.variant)}')" style="border:none;background:none;color:#E11D48;cursor:pointer;margin-left:4px;"><i class="fas fa-trash"></i></button>
+            <div class="rbz-mini-info">
+              <div class="rbz-mini-top">
+                <a href="/product/${encodeURIComponent(item.slug || item.productId)}" class="rbz-mini-title">${this.escapeHtml(item.name)}</a>
+                <button type="button" class="rbz-mini-del" onclick="RBZ.removeFromCart('${this.escapeHtml(item.productId)}','${this.escapeHtml(item.variant)}')" title="Remove item" aria-label="Remove item">
+                  ${this.icon('trash')}
+                </button>
+              </div>
+              <span class="rbz-mini-variant">${this.escapeHtml(item.variant)}</span>
+              <div class="rbz-mini-bottom">
+                <span class="rbz-mini-price">${this.formatPrice(item.price * item.qty)}</span>
+                <div class="rbz-mini-qty">
+                  <button type="button" onclick="RBZ.updateCartQty('${this.escapeHtml(item.productId)}','${this.escapeHtml(item.variant)}',${item.qty - 1})" aria-label="Decrease">−</button>
+                  <span>${item.qty}</span>
+                  <button type="button" onclick="RBZ.updateCartQty('${this.escapeHtml(item.productId)}','${this.escapeHtml(item.variant)}',${item.qty + 1})" aria-label="Increase">+</button>
                 </div>
               </div>
             </div>
