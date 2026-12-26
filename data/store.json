@@ -11,7 +11,7 @@
   "settings": {
     "storeName": "Algofort",
     "tagline": "Premium Mobile Accessories",
-    "announcementText": "Free Nationwide Delivery above Rs. 5,000 • Use code MOBILE10 for 10% OFF!",
+    "announcementText": "Free Nationwide Delivery above Rs. 5,000 \u2022 Use code MOBILE10 for 10% OFF!",
     "currency": "Rs.",
     "phone": "+92 300 1234567",
     "whatsapp": "923001234567",
@@ -75,16 +75,6 @@
       "sortOrder": 3
     },
     {
-      "id": "cat-speakers",
-      "name": "Speakers",
-      "slug": "speakers",
-      "description": "Compact Bluetooth speakers with deep bass and water resistance.",
-      "image": "/assets/images/deep-black-headset.webp",
-      "icon": "fa-volume-up",
-      "active": true,
-      "sortOrder": 4
-    },
-    {
       "id": "cat-chargers",
       "name": "Chargers & Cables",
       "slug": "chargers-cables",
@@ -92,7 +82,7 @@
       "image": "/assets/images/acc-gan-charger.png",
       "icon": "fa-bolt",
       "active": true,
-      "sortOrder": 5
+      "sortOrder": 4
     },
     {
       "id": "cat-cases",
@@ -102,7 +92,7 @@
       "image": "/assets/images/acc-magsafe-case.png",
       "icon": "fa-shield-alt",
       "active": true,
-      "sortOrder": 6
+      "sortOrder": 5
     },
     {
       "id": "cat-gaming",
@@ -112,7 +102,7 @@
       "image": "/assets/images/gaming-headset.png",
       "icon": "fa-gamepad",
       "active": true,
-      "sortOrder": 7
+      "sortOrder": 6
     },
     {
       "id": "cat-holders",
@@ -122,7 +112,7 @@
       "image": "/assets/images/acc-power-bank.png",
       "icon": "fa-mobile-alt",
       "active": true,
-      "sortOrder": 8
+      "sortOrder": 7
     }
   ],
   "products": [
@@ -207,7 +197,7 @@
       "sku": "RBZ-SPK-301",
       "name": "Studio ANC Deep-Bass Headset",
       "slug": "studio-anc-deep-bass-headset",
-      "categorySlug": "speakers",
+      "categorySlug": "headphones",
       "brand": "JBL Style",
       "price": 5800,
       "salePrice": 4299,
@@ -299,7 +289,7 @@
       "gallery": [
         "/assets/images/acc-gan-charger.png"
       ],
-      "description": "Ultra-compact Gallium Nitride fast wall charger with 2x USB-C PD 3.0 and 1x USB-A QC 3.0 ports—charge your iPhone, Samsung Galaxy, and tablet simultaneously.",
+      "description": "Ultra-compact Gallium Nitride fast wall charger with 2x USB-C PD 3.0 and 1x USB-A QC 3.0 ports\u2014charge your iPhone, Samsung Galaxy, and tablet simultaneously.",
       "specs": {
         "Max Output": "65W Total PD 3.0 / PPS",
         "Ports": "2x USB-C + 1x USB-A",
@@ -414,7 +404,7 @@
         "Strap Size": "42/44/45/49mm Compatible",
         "Material": "Soft Fluoroelastomer Silicone",
         "Charger": "USB-C Magnetic 5W",
-        "Length": "Adjustable 130–210mm",
+        "Length": "Adjustable 130\u2013210mm",
         "Warranty": "3 Months"
       },
       "createdAt": "2026-12-26T07:21:33.282Z",
@@ -425,7 +415,7 @@
       "sku": "RBZ-SPK-302",
       "name": "Minimalist Wireless Headset (Dust White)",
       "slug": "minimalist-wireless-headset-dust-white",
-      "categorySlug": "speakers",
+      "categorySlug": "headphones",
       "brand": "Baseus",
       "price": 6500,
       "salePrice": 4999,
@@ -556,7 +546,7 @@
       "description": "Immersive low-end punch with plush protein-leather pads, passive noise isolation, and multi-platform compatibility across mobile, tablet, and PC.",
       "specs": {
         "Impedance": "32 Ohm",
-        "Frequency": "20Hz – 20kHz",
+        "Frequency": "20Hz \u2013 20kHz",
         "Cable": "Braided Tangle-Free",
         "Connector": "3.5mm + USB-C",
         "Warranty": "6 Months"
@@ -628,7 +618,7 @@
       "specs": {
         "Material": "Anodized Aluminum",
         "Compatibility": "4\" to 12.9\" Devices",
-        "Angle": "270° Dual-Axis Adjustable",
+        "Angle": "270\u00b0 Dual-Axis Adjustable",
         "Weight": "180g",
         "Warranty": "6 Months"
       },

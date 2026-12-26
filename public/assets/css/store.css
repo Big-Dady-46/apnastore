@@ -683,7 +683,7 @@ button, input, select, textarea { font-family: var(--fontBody); }
 .rbz-view-all:hover { background: var(--brand); color: #fff; border-color: var(--brand); text-decoration: none; }
 
 /* ---------- Category Grid ---------- */
-.rbz-cat-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 12px; }
+.rbz-cat-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; }
 .rbz-cat-card {
   background: var(--bgSubtle);
   border: 1px solid var(--border);
