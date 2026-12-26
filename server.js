@@ -907,7 +907,14 @@ async function handleAPI(req, res, urlObj) {
 
 async function requestHandler(req, res) {
   try {
-    const urlObj = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
+    let urlObj = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
+    // Support Vercel rewrite query param (?__route=/api/...) while keeping all original query params
+    const rewrittenRoute = urlObj.searchParams.get('__route');
+    if (rewrittenRoute) {
+      urlObj.searchParams.delete('__route');
+      const qs = urlObj.searchParams.toString();
+      urlObj = new URL(`${rewrittenRoute}${qs ? `?${qs}` : ''}`, `http://${req.headers.host || 'localhost'}`);
+    }
     const pathname = decodeURIComponent(urlObj.pathname);
 
     if (pathname.startsWith('/api/')) {

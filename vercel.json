@@ -1,8 +1,8 @@
 {
   "version": 2,
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/index.js" },
-    { "source": "/uploads/(.*)", "destination": "/api/index.js" },
+    { "source": "/api/(.*)", "destination": "/api/index.js?__route=/api/$1" },
+    { "source": "/uploads/(.*)", "destination": "/api/index.js?__route=/uploads/$1" },
     { "source": "/shop", "destination": "/shop.html" },
     { "source": "/shop/", "destination": "/shop.html" },
     { "source": "/category/(.*)", "destination": "/shop.html" },
